@@ -14,8 +14,8 @@ def gravityVersionCode = 2
 def flowVersion = '1.0.0'
 def flowVersionCode = 1
 // Gravity Budget for phones (personal budget).
-def budgetVersion = '1.0.0'
-def budgetVersionCode = 1
+def budgetVersion = '1.0.1'
+def budgetVersionCode = 2
 
 def adminVersion = '1.0.0'
 def adminVersionCode = 1

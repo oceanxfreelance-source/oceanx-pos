@@ -56,7 +56,8 @@ writeFileSync(
     {
       version: 3,
       // Gravity: ended free trials (notice, then deletion when unpaid) are checked daily; the app also checks while in use.
-      crons: [{ path: '/api/cron/trials', schedule: '15 3 * * *' }],
+      // Gravity Budget reminders (bills, salary day, weekly summary…) every morning at 08:20 Maldives time (03:20 UTC).
+      crons: [{ path: '/api/cron/trials', schedule: '15 3 * * *' }, { path: '/api/cron/budget-notify', schedule: '20 3 * * *' }],
       routes: [
         // Pages and files: never framed by other sites (stops sign-in page clickjacking), no type sniffing.
         { src: '^/(?!api(?:/|$))(.*)$', headers: { 'x-frame-options': 'SAMEORIGIN', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' }, continue: true },

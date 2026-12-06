@@ -217,6 +217,8 @@ export const businesses = pgTable(
     budgetUsdWallet: boolean('budget_usd_wallet').notNull().default(false),
     /** Gravity Budget: loan repayments are cut from the salary automatically (turned on by the person). */
     budgetSalaryLoans: boolean('budget_salary_loans').notNull().default(false),
+    /** Gravity Budget: which reminders the person wants (bills, salary day, limits, weekly, plan, email) and their salary day. */
+    budgetNotify: jsonb('budget_notify').notNull().default({}),
     address: text('address').notNull().default(''),
     logoPath: text('logo_path'),
     /** Company stamp printed on documents. */
@@ -1346,11 +1348,57 @@ export const notifications = pgTable(
     params: jsonb('params').notNull().default({}),
     link: text('link'),
     readAt: ts('read_at'),
+    /** Reminders made by a schedule (Gravity Budget): one per user and key, so a reminder is never sent twice. */
+    dedupeKey: text('dedupe_key'),
     createdAt: createdAt(),
   },
   (t) => [
     index('notifications_user_idx').on(t.userId, t.readAt, t.createdAt),
+    uniqueIndex('notifications_dedupe_uq').on(t.userId, t.dedupeKey).where(sql`${t.dedupeKey} IS NOT NULL`),
     foreignKey({ columns: [t.businessId, t.userId], foreignColumns: [users.businessId, users.id], name: 'notifications_user_fk' }).onDelete('cascade'),
+  ],
+);
+
+/** A browser or home-screen app that may show phone notifications (Web Push). Removed when the browser says it is gone. */
+export const pushSubscriptions = pgTable(
+  'push_subscriptions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    businessId: uuid('business_id').notNull(),
+    userId: uuid('user_id').notNull(),
+    endpoint: text('endpoint').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    userAgent: text('user_agent').notNull().default(''),
+    createdAt: createdAt(),
+    lastOkAt: ts('last_ok_at'),
+  },
+  (t) => [
+    uniqueIndex('push_subscriptions_endpoint_uq').on(t.endpoint),
+    index('push_subscriptions_user_idx').on(t.userId),
+    foreignKey({ columns: [t.businessId, t.userId], foreignColumns: [users.businessId, users.id], name: 'push_subscriptions_user_fk' }).onDelete('cascade'),
+  ],
+);
+
+/**
+ * A phone app (Android) that asks for new notifications about every 15 minutes with a read-only key. Only the key's
+ * hash is kept; it can read notifications and nothing else.
+ */
+export const deviceAlertKeys = pgTable(
+  'device_alert_keys',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    businessId: uuid('business_id').notNull(),
+    userId: uuid('user_id').notNull(),
+    keyHash: text('key_hash').notNull(),
+    createdAt: createdAt(),
+    lastSeenAt: ts('last_seen_at'),
+    revokedAt: ts('revoked_at'),
+  },
+  (t) => [
+    uniqueIndex('device_alert_keys_hash_uq').on(t.keyHash),
+    index('device_alert_keys_user_idx').on(t.userId),
+    foreignKey({ columns: [t.businessId, t.userId], foreignColumns: [users.businessId, users.id], name: 'device_alert_keys_user_fk' }).onDelete('cascade'),
   ],
 );
 

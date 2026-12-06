@@ -13494,5 +13494,341 @@
     "suggested": "{{amount}} · {{count}} މަސް ބާކީ",
     "status": "needs_review",
     "notes": "Gravity Budget loan repayment from salary; please check."
+  },
+  {
+    "key": "budget.notify.bill_soon_title",
+    "english": "Bill due soon",
+    "suggested": "ބިލު ދައްކަންޖެހޭ ދުވަސް ކައިރި",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.bill_soon_one",
+    "english": "{{name}} ({{amount}}) is due tomorrow.",
+    "suggested": "{{name}} ({{amount}}) ދައްކަންޖެހެނީ މާދަމާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.bill_soon_other",
+    "english": "{{name}} ({{amount}}) is due in {{count}} days.",
+    "suggested": "{{name}} ({{amount}}) ދައްކަންޖެހެނީ {{count}} ދުވަހުން.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.bill_today_title",
+    "english": "Bill due today",
+    "suggested": "މިއަދު ދައްކަންޖެހޭ ބިލު",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.bill_today",
+    "english": "{{name}} ({{amount}}) is due today. Tap Pay in the app when it is paid.",
+    "suggested": "{{name}} ({{amount}}) ދައްކަންޖެހެނީ މިއަދު. ދެއްކުމުން އެޕުގައި \"ދައްކަވާ\" އަށް ފިއްތަވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.limit_near_title",
+    "english": "Close to your limit",
+    "suggested": "ލިމިޓާ ކައިރިވެއްޖެ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.limit_near",
+    "english": "You have used {{percent}}% of {{name}}. {{amount}} left this month.",
+    "suggested": "{{name}} ގެ {{percent}}% ޚަރަދުވެއްޖެ. މި މަހަށް ބާކީ {{amount}}.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.limit_over_title",
+    "english": "Over your limit",
+    "suggested": "ލިމިޓް ފަހަނައަޅައިފި",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.limit_over",
+    "english": "{{name}} is {{amount}} over its monthly limit.",
+    "suggested": "{{name}} އުޅެނީ މަހުގެ ލިމިޓަށްވުރެ {{amount}} މަތީގައި.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.salary_title",
+    "english": "Salary day! 💼",
+    "suggested": "މުސާރަ ލިބޭ ދުވަސް! 💼",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.salary",
+    "english": "Add your salary in Gravity Budget to plan your month.",
+    "suggested": "މަސް ރޭވުމަށް Gravity Budget ގައި މުސާރަ ލިޔުއްވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.salary_loans_title",
+    "english": "Salary day! 💼",
+    "suggested": "މުސާރަ ލިބޭ ދުވަސް! 💼",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.salary_loans",
+    "english": "Add your salary: {{amount}} will go to your loans automatically.",
+    "suggested": "މުސާރަ ލިޔުއްވާ: {{amount}} އަމިއްލައަށް ލޯނަށް ކެނޑޭނެ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.weekly_title",
+    "english": "Your week",
+    "suggested": "ތިބާގެ ހަފުތާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.weekly",
+    "english": "This week you spent {{spent}}. {{left}} left this month.",
+    "suggested": "މި ހަފުތާގައި {{spent}} ޚަރަދުވެއްޖެ. މި މަހަށް ބާކީ {{left}}.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.plan_title",
+    "english": "Your plan is ending",
+    "suggested": "ތިބާގެ ޕްލޭން ނިމެން ކައިރި",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.plan_one",
+    "english": "Your Gravity Budget plan ends in {{count}} day. Pay to keep using it.",
+    "suggested": "Gravity Budget ޕްލޭން ނިމެނީ {{count}} ދުވަހުން. ކުރިއަށް ބޭނުންކުރުމަށް ފައިސާ ދައްކަވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.plan_other",
+    "english": "Your Gravity Budget plan ends in {{count}} days. Pay to keep using it.",
+    "suggested": "Gravity Budget ޕްލޭން ނިމެނީ {{count}} ދުވަހުން. ކުރިއަށް ބޭނުންކުރުމަށް ފައިސާ ދައްކަވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.test_title",
+    "english": "Notifications are on ✓",
+    "suggested": "ނޮޓިފިކޭޝަން ހުޅުވިއްޖެ ✓",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.test",
+    "english": "This is how your Gravity Budget reminders will look.",
+    "suggested": "Gravity Budget ގެ ހަނދާންކޮށްދިނުން ފެންނާނީ މިގޮތަށް.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.notify.email_footer",
+    "english": "You get this email because phone notifications are not set up. Turn reminders on or off in Gravity Budget: My budget → Reminders.",
+    "suggested": "ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވާފައި ނުވާތީ މި އީމެއިލް ލިބެނީ. Gravity Budget ގެ މަގޭ ބަޖެޓް ← ހަނދާންކޮށްދިނުން އިން ބަދަލުކުރެވޭނެ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.title",
+    "english": "Reminders",
+    "suggested": "ހަނދާންކޮށްދިނުން",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.hint",
+    "english": "Get bills, salary day and your weekly summary on your phone.",
+    "suggested": "ބިލްތަކާއި މުސާރަ ލިބޭ ދުވަހާއި ހަފުތާގެ ޚުލާސާ ފޯނަށް ލިބޭނެ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.turn_on",
+    "english": "Turn on phone notifications",
+    "suggested": "ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.on_this_phone",
+    "english": "Notifications are on for this phone",
+    "suggested": "މި ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވިފައި",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.phones_one",
+    "english": "{{count}} phone gets your reminders",
+    "suggested": "{{count}} ފޯނަކަށް ހަނދާންކޮށްދިނުން ލިބޭ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.phones_other",
+    "english": "{{count}} phones get your reminders",
+    "suggested": "{{count}} ފޯނަކަށް ހަނދާންކޮށްދިނުން ލިބޭ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.ios_hint",
+    "english": "On iPhone, first add Gravity Budget to your Home Screen (Share → Add to Home Screen), open it from there, then turn notifications on.",
+    "suggested": "އައިފޯނުގައި، ފުރަތަމަ Gravity Budget ހޯމް ސްކްރީނަށް އިތުރުކުރައްވާ (Share ← Add to Home Screen)، އެތަނުން ހުޅުވައިގެން ނޮޓިފިކޭޝަން ހުޅުއްވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.blocked",
+    "english": "Notifications are blocked for Gravity Budget. Allow them in your phone or browser settings, then try again.",
+    "suggested": "Gravity Budget އަށް ނޮޓިފިކޭޝަން ބްލޮކްކޮށްފައި. ފޯނުގެ ނުވަތަ ބްރައުޒަރުގެ ސެޓިންގްސްއިން ހުއްދަ ދެއްވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.not_supported",
+    "english": "This browser cannot show notifications. Use the Android app, or Chrome or Safari from your Home Screen. Reminders still come by email.",
+    "suggested": "މި ބްރައުޒަރުން ނޮޓިފިކޭޝަން ނުދައްކާ. Android އެޕް، ނުވަތަ ހޯމް ސްކްރީންގައިވާ Chrome ނުވަތަ Safari ބޭނުންކުރައްވާ. ހަނދާންކޮށްދިނުން އީމެއިލުން ލިބޭނެ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.test",
+    "english": "Send a test",
+    "suggested": "ޓެސްޓެއް ފޮނުވާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.test_sent",
+    "english": "Test sent. It can take a minute to arrive.",
+    "suggested": "ޓެސްޓް ފޮނުވައިފި. ލިބެން އެއް މިނެޓު ވެދާނެ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.turned_on",
+    "english": "Phone notifications are on",
+    "suggested": "ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވިއްޖެ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.saved",
+    "english": "Reminders saved",
+    "suggested": "ހަނދާންކޮށްދިނުން ރައްކާކުރެވިއްޖެ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.bills",
+    "english": "Bills due",
+    "suggested": "ދައްކަންޖެހޭ ބިލްތައް",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.bills_hint",
+    "english": "2 days before and on the day",
+    "suggested": "2 ދުވަސް ކުރިން އަދި އެދުވަހު",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.salary",
+    "english": "Salary day",
+    "suggested": "މުސާރަ ލިބޭ ދުވަސް",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.salary_hint",
+    "english": "A reminder to add your salary (and your loan cut)",
+    "suggested": "މުސާރަ (އަދި ލޯނަށް ކެނޑޭ އަދަދު) ލިޔުއްވުމަށް ހަނދާންކޮށްދިނުން",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.salary_day",
+    "english": "My salary comes on day",
+    "suggested": "މުސާރަ ލިބެނީ މަހުގެ މި ދުވަހު",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.salary_day_none",
+    "english": "Choose a day",
+    "suggested": "ދުވަހެއް ހޮވާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.limits",
+    "english": "Spending limits",
+    "suggested": "ޚަރަދުގެ ލިމިޓް",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.limits_hint",
+    "english": "At 80% and when a limit is passed",
+    "suggested": "80% ގައި އަދި ލިމިޓް ފަހަނައަޅާއިރު",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.weekly",
+    "english": "Weekly summary",
+    "suggested": "ހަފުތާގެ ޚުލާސާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.weekly_hint",
+    "english": "Every Sunday morning",
+    "suggested": "ކޮންމެ އާދިއްތަ ދުވަހެއްގެ ހެނދުނު",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.plan",
+    "english": "Plan ending",
+    "suggested": "ޕްލޭން ނިމެން ކައިރިވުން",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.plan_hint",
+    "english": "3 days before your plan ends",
+    "suggested": "ޕްލޭން ނިމުމުގެ 3 ދުވަސް ކުރިން",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.email",
+    "english": "Email when no phone is set up",
+    "suggested": "ފޯނެއް ސެޓްކޮށްފައި ނެތްނަމަ އީމެއިލް",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.reminders.email_hint",
+    "english": "Bills, salary day, weekly summary and plan, by email instead",
+    "suggested": "ބިލްތަކާއި، މުސާރަ ދުވަހާއި، ހަފުތާގެ ޚުލާސާއާއި ޕްލޭން، އީމެއިލުން",
+    "status": "needs_review",
+    "notes": "Gravity Budget reminders (phone notifications); please check."
   }
 ]

@@ -8,6 +8,7 @@ import { AppError } from './lib/errors';
 import { createMailer, type Mailer } from './lib/mailer';
 import { DbBackend, FileBackend, Storage } from './lib/storage';
 import { createViberProvider } from './services/viber/provider';
+import { deviceNotifications, runBudgetNotifications } from './services/budgetNotify';
 import { sweepEndedTrials } from './services/trialCleanup';
 import type { AppDeps } from './types';
 import { businessRoutes } from './routes/business';
@@ -114,6 +115,31 @@ export async function buildApp(opts: BuildOptions): Promise<FastifyInstance> {
       await sweep().catch((err) => req.log.error({ err }, 'trial sweep failed'));
     });
   }
+
+  // Gravity Budget reminders (services/budgetNotify.ts): daily by cron, and hourly while the app is used.
+  const remind = () => runBudgetNotifications(deps);
+  app.get('/api/cron/budget-notify', async (req, reply) => {
+    if (config.CRON_SECRET && req.headers.authorization !== `Bearer ${config.CRON_SECRET}`) return reply.status(401).send({ error: { code: 'unauthorized', message: 'Unauthorized' } });
+    return remind();
+  });
+  if (config.NODE_ENV !== 'test') {
+    let nextRemind = Date.now() + 60_000;
+    app.addHook('onResponse', async (req) => {
+      if (Date.now() < nextRemind || !req.url.startsWith('/api/')) return;
+      nextRemind = Date.now() + 60 * 60_000;
+      await remind().catch((err) => req.log.error({ err }, 'budget reminders failed'));
+    });
+  }
+  // The Gravity Budget Android app asks for new reminders with its read-only key (no sign-in session).
+  app.get('/api/budget-device/notifications', async (req, reply) => {
+    const key = String(req.headers['x-alert-key'] ?? '');
+    const raw = (req.query as { after?: string }).after;
+    const after = raw === undefined ? null : Math.max(0, Number(raw) || 0);
+    if (key.length < 20) return reply.status(401).send({ error: { code: 'unauthorized', message: 'Unauthorized' } });
+    const out = await deviceNotifications(deps.db, key, after);
+    if (!out) return reply.status(401).send({ error: { code: 'unauthorized', message: 'Unauthorized' } });
+    return out;
+  });
 
   const authRateLimit = opts.authRateLimit ?? (config.RATE_LIMIT_DISABLED ? 1_000_000 : 10);
   await app.register(superAdminRoutes, { prefix: '/api/superadmin', authRateLimit });

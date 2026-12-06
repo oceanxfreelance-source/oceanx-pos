@@ -302,6 +302,13 @@
       "when": 1793596393975,
       "tag": "0042_budget_salary_loans",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796536559854,
+      "tag": "0043_budget_notifications",
+      "breakpoints": true
     }
   ]
 }

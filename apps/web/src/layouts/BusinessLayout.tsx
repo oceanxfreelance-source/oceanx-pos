@@ -263,7 +263,7 @@ function BusinessLayout() {
           <div className="me-auto">
             <OutletSwitcher session={session} />
           </div>
-          {product !== 'budget' && <NotificationBell />}
+          <NotificationBell />
           {/* Gravity on a phone: a clean bar (full screen and theme are PC extras). Gravity Flow keeps light/dark on phones too. */}
           <div className={product !== 'pos' ? 'hidden items-center gap-2 sm:flex' : 'contents'}>
             <FullscreenButton />

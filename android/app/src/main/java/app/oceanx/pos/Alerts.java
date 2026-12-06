@@ -21,12 +21,16 @@ import java.net.URL;
 import java.util.Locale;
 
 /**
- * OceanX Admin only: payment notifications while the app is closed. The phone keeps a read-only key
- * (it can only ask how many payments wait) and asks the server about every 15 minutes; when a new payment
- * is waiting it shows a notification. Approving still happens in the app, signed in.
+ * Notifications while the app is closed. The phone keeps a read-only key and asks the server about every
+ * 15 minutes.
+ *  - OceanX Admin: when a new payment is waiting it shows a notification (approving happens in the app).
+ *  - Gravity Budget: reminders (bills due, salary day, limits, weekly summary, plan ending), each shown once.
  */
 final class Alerts {
-    static final boolean SUPPORTED = "admin".equals(BuildConfig.FLAVOR);
+    private static final boolean BUDGET = "budget".equals(BuildConfig.FLAVOR);
+    static final boolean SUPPORTED = "admin".equals(BuildConfig.FLAVOR) || BUDGET;
+    private static final String AFTER = "after";
+    private static final String REMINDERS = "reminders";
     private static final String PREFS = "alerts";
     private static final String KEY = "key";
     private static final String LAST_ID = "last_id";
@@ -47,7 +51,7 @@ final class Alerts {
 
     static void enable(Context c, String key) {
         if (!SUPPORTED || key == null || key.length() < 20) return;
-        prefs(c).edit().putString(KEY, key).remove(LAST_ID).apply();
+        prefs(c).edit().putString(KEY, key).remove(LAST_ID).remove(AFTER).apply();
         JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(c, AlertsService.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setPeriodic(EVERY_MS)
@@ -69,6 +73,10 @@ final class Alerts {
     static void check(Context c) {
         String key = prefs(c).getString(KEY, null);
         if (key == null) return;
+        if (BUDGET) {
+            checkReminders(c, key);
+            return;
+        }
         HttpURLConnection con = null;
         try {
             con = (HttpURLConnection) new URL(BuildConfig.SERVER_URL + "/api/superadmin/alerts/pending").openConnection();
@@ -104,6 +112,57 @@ final class Alerts {
         } finally {
             if (con != null) con.disconnect();
         }
+    }
+
+    /** Gravity Budget: new reminders since the last check (the first check only learns where to start). */
+    private static void checkReminders(Context c, String key) {
+        HttpURLConnection con = null;
+        try {
+            long after = prefs(c).getLong(AFTER, -1);
+            String url = BuildConfig.SERVER_URL + "/api/budget-device/notifications" + (after >= 0 ? "?after=" + after : "");
+            con = (HttpURLConnection) new URL(url).openConnection();
+            con.setConnectTimeout(15000);
+            con.setReadTimeout(15000);
+            con.setRequestProperty("x-alert-key", key);
+            con.setRequestProperty("accept", "application/json");
+            con.setRequestProperty("user-agent", "OceanXAndroid/" + BuildConfig.VERSION_NAME + " alerts");
+            int status = con.getResponseCode();
+            if (status == 401) { // turned off on the server (or the account): stop checking
+                disable(c);
+                return;
+            }
+            if (status != 200) return;
+            JSONObject body = new JSONObject(read(con.getInputStream()));
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            org.json.JSONArray items = body.optJSONArray("items");
+            if (nm != null && items != null) {
+                for (int i = 0; i < items.length(); i++) {
+                    JSONObject it = items.getJSONObject(i);
+                    showReminder(c, nm, (int) (it.optLong("id") % 100000) + 10, it.optString("title"), it.optString("body"), it.optString("link", "/"));
+                }
+            }
+            prefs(c).edit().putLong(AFTER, body.optLong("latestId", Math.max(after, 0))).apply();
+        } catch (Exception ignored) {
+            // No internet or a slow answer: the next check tries again.
+        } finally {
+            if (con != null) con.disconnect();
+        }
+    }
+
+    private static void showReminder(Context c, NotificationManager nm, int id, String title, String text, String path) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            nm.createNotificationChannel(new NotificationChannel(REMINDERS, "Reminders", NotificationManager.IMPORTANCE_DEFAULT));
+        }
+        Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("openPath", path);
+        PendingIntent tap = PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? new Notification.Builder(c, REMINDERS) : new Notification.Builder(c);
+        b.setSmallIcon(android.R.drawable.stat_notify_more)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setContentIntent(tap)
+                .setAutoCancel(true);
+        nm.notify(id, b.build());
     }
 
     private static void notify(Context c, NotificationManager nm, String title, String text) {

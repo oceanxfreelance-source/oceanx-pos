@@ -3,7 +3,7 @@
 Generated from `packages/shared/locales/review/dv.json` — edit that file, then run
 `npx tsx packages/shared/scripts/review-md.ts`.
 
-Status: **needs_review**: 1548 · **confirmed**: 380
+Status: **needs_review**: 1596 · **confirmed**: 380
 
 All other Dhivehi strings (`packages/shared/locales/dv.json`, 764 keys) are complete drafts using common Maldivian
 business usage (English loanwords in Thaana for system terms such as ޕާސްވޯޑް, ސެޓިންގްސް, އިންވޮއިސް). A native
@@ -147,6 +147,27 @@ review of the whole file is still recommended before launch.
 | `budget.emergency.usual_month` | You usually spend {{amount}} a month. | އާންމުކޮށް މަހަކު ޚަރަދުކުރައްވަނީ {{amount}}. | needs_review | Emergency fund (new). Please check. |
 | `budget.name` | Gravity Budget | Gravity Budget | needs_review | Gravity Budget (new product). Machine-suggested; please check. |
 | `budget.nav_goals` | Savings | ސޭވިންގްސް | needs_review | Gravity Budget: the Goals tab is now called Savings. |
+| `budget.notify.bill_soon_one` | {{name}} ({{amount}}) is due tomorrow. | {{name}} ({{amount}}) ދައްކަންޖެހެނީ މާދަމާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.bill_soon_other` | {{name}} ({{amount}}) is due in {{count}} days. | {{name}} ({{amount}}) ދައްކަންޖެހެނީ {{count}} ދުވަހުން. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.bill_soon_title` | Bill due soon | ބިލު ދައްކަންޖެހޭ ދުވަސް ކައިރި | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.bill_today` | {{name}} ({{amount}}) is due today. Tap Pay in the app when it is paid. | {{name}} ({{amount}}) ދައްކަންޖެހެނީ މިއަދު. ދެއްކުމުން އެޕުގައި "ދައްކަވާ" އަށް ފިއްތަވާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.bill_today_title` | Bill due today | މިއަދު ދައްކަންޖެހޭ ބިލު | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.email_footer` | You get this email because phone notifications are not set up. Turn reminders on or off in Gravity Budget: My budget → Reminders. | ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވާފައި ނުވާތީ މި އީމެއިލް ލިބެނީ. Gravity Budget ގެ މަގޭ ބަޖެޓް ← ހަނދާންކޮށްދިނުން އިން ބަދަލުކުރެވޭނެ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.limit_near` | You have used {{percent}}% of {{name}}. {{amount}} left this month. | {{name}} ގެ {{percent}}% ޚަރަދުވެއްޖެ. މި މަހަށް ބާކީ {{amount}}. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.limit_near_title` | Close to your limit | ލިމިޓާ ކައިރިވެއްޖެ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.limit_over` | {{name}} is {{amount}} over its monthly limit. | {{name}} އުޅެނީ މަހުގެ ލިމިޓަށްވުރެ {{amount}} މަތީގައި. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.limit_over_title` | Over your limit | ލިމިޓް ފަހަނައަޅައިފި | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.plan_one` | Your Gravity Budget plan ends in {{count}} day. Pay to keep using it. | Gravity Budget ޕްލޭން ނިމެނީ {{count}} ދުވަހުން. ކުރިއަށް ބޭނުންކުރުމަށް ފައިސާ ދައްކަވާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.plan_other` | Your Gravity Budget plan ends in {{count}} days. Pay to keep using it. | Gravity Budget ޕްލޭން ނިމެނީ {{count}} ދުވަހުން. ކުރިއަށް ބޭނުންކުރުމަށް ފައިސާ ދައްކަވާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.plan_title` | Your plan is ending | ތިބާގެ ޕްލޭން ނިމެން ކައިރި | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.salary` | Add your salary in Gravity Budget to plan your month. | މަސް ރޭވުމަށް Gravity Budget ގައި މުސާރަ ލިޔުއްވާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.salary_loans` | Add your salary: {{amount}} will go to your loans automatically. | މުސާރަ ލިޔުއްވާ: {{amount}} އަމިއްލައަށް ލޯނަށް ކެނޑޭނެ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.salary_loans_title` | Salary day! 💼 | މުސާރަ ލިބޭ ދުވަސް! 💼 | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.salary_title` | Salary day! 💼 | މުސާރަ ލިބޭ ދުވަސް! 💼 | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.test` | This is how your Gravity Budget reminders will look. | Gravity Budget ގެ ހަނދާންކޮށްދިނުން ފެންނާނީ މިގޮތަށް. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.test_title` | Notifications are on ✓ | ނޮޓިފިކޭޝަން ހުޅުވިއްޖެ ✓ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.weekly` | This week you spent {{spent}}. {{left}} left this month. | މި ހަފުތާގައި {{spent}} ޚަރަދުވެއްޖެ. މި މަހަށް ބާކީ {{left}}. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.notify.weekly_title` | Your week | ތިބާގެ ހަފުތާ | needs_review | Gravity Budget reminders (phone notifications); please check. |
 | `budget.offline.dropped` | A record of {{amount}} could not be saved. Please add it again. | {{amount}} ގެ ރެކޯޑެއް ރައްކާ ނުކުރެވުނު. އަލުން އިތުރުކުރައްވާ. | needs_review | Gravity Budget offline. |
 | `budget.offline.note` | You're offline. You can still add spending and income. | އިންޓަނެޓް ނެތް. އެހެންނަމަވެސް ޚަރަދާއި އާމްދަނީ އިތުރުކުރެވޭނެ. | needs_review | Gravity Budget offline. |
 | `budget.offline.pending_label` | Waiting to send | ފޮނުވަން ބާކީ | needs_review | Gravity Budget offline. |
@@ -167,6 +188,33 @@ review of the whole file is still recommended before launch.
 | `budget.payday_admin_switch` | Offer pay on salary day | މުސާރަ ލިބޭ ދުވަހު ދެއްކުމުގެ އޮފަރ | needs_review | Gravity Budget: pay on salary day offer (new). |
 | `budget.payday_admin_title` | Pay on salary day | މުސާރަ ލިބޭ ދުވަހު ފައިސާ ދެއްކުން | needs_review | Gravity Budget: pay on salary day offer (new). |
 | `budget.payday_admin_unpaid` | Not paid yet | އަދި ނުދައްކާ | needs_review | Gravity Budget: pay on salary day offer (new). |
+| `budget.reminders.bills` | Bills due | ދައްކަންޖެހޭ ބިލްތައް | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.bills_hint` | 2 days before and on the day | 2 ދުވަސް ކުރިން އަދި އެދުވަހު | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.blocked` | Notifications are blocked for Gravity Budget. Allow them in your phone or browser settings, then try again. | Gravity Budget އަށް ނޮޓިފިކޭޝަން ބްލޮކްކޮށްފައި. ފޯނުގެ ނުވަތަ ބްރައުޒަރުގެ ސެޓިންގްސްއިން ހުއްދަ ދެއްވާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.email` | Email when no phone is set up | ފޯނެއް ސެޓްކޮށްފައި ނެތްނަމަ އީމެއިލް | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.email_hint` | Bills, salary day, weekly summary and plan, by email instead | ބިލްތަކާއި، މުސާރަ ދުވަހާއި، ހަފުތާގެ ޚުލާސާއާއި ޕްލޭން، އީމެއިލުން | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.hint` | Get bills, salary day and your weekly summary on your phone. | ބިލްތަކާއި މުސާރަ ލިބޭ ދުވަހާއި ހަފުތާގެ ޚުލާސާ ފޯނަށް ލިބޭނެ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.ios_hint` | On iPhone, first add Gravity Budget to your Home Screen (Share → Add to Home Screen), open it from there, then turn notifications on. | އައިފޯނުގައި، ފުރަތަމަ Gravity Budget ހޯމް ސްކްރީނަށް އިތުރުކުރައްވާ (Share ← Add to Home Screen)، އެތަނުން ހުޅުވައިގެން ނޮޓިފިކޭޝަން ހުޅުއްވާ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.limits` | Spending limits | ޚަރަދުގެ ލިމިޓް | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.limits_hint` | At 80% and when a limit is passed | 80% ގައި އަދި ލިމިޓް ފަހަނައަޅާއިރު | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.not_supported` | This browser cannot show notifications. Use the Android app, or Chrome or Safari from your Home Screen. Reminders still come by email. | މި ބްރައުޒަރުން ނޮޓިފިކޭޝަން ނުދައްކާ. Android އެޕް، ނުވަތަ ހޯމް ސްކްރީންގައިވާ Chrome ނުވަތަ Safari ބޭނުންކުރައްވާ. ހަނދާންކޮށްދިނުން އީމެއިލުން ލިބޭނެ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.on_this_phone` | Notifications are on for this phone | މި ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވިފައި | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.phones_one` | {{count}} phone gets your reminders | {{count}} ފޯނަކަށް ހަނދާންކޮށްދިނުން ލިބޭ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.phones_other` | {{count}} phones get your reminders | {{count}} ފޯނަކަށް ހަނދާންކޮށްދިނުން ލިބޭ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.plan` | Plan ending | ޕްލޭން ނިމެން ކައިރިވުން | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.plan_hint` | 3 days before your plan ends | ޕްލޭން ނިމުމުގެ 3 ދުވަސް ކުރިން | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.salary` | Salary day | މުސާރަ ލިބޭ ދުވަސް | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.salary_day` | My salary comes on day | މުސާރަ ލިބެނީ މަހުގެ މި ދުވަހު | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.salary_day_none` | Choose a day | ދުވަހެއް ހޮވާ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.salary_hint` | A reminder to add your salary (and your loan cut) | މުސާރަ (އަދި ލޯނަށް ކެނޑޭ އަދަދު) ލިޔުއްވުމަށް ހަނދާންކޮށްދިނުން | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.saved` | Reminders saved | ހަނދާންކޮށްދިނުން ރައްކާކުރެވިއްޖެ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.test` | Send a test | ޓެސްޓެއް ފޮނުވާ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.test_sent` | Test sent. It can take a minute to arrive. | ޓެސްޓް ފޮނުވައިފި. ލިބެން އެއް މިނެޓު ވެދާނެ. | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.title` | Reminders | ހަނދާންކޮށްދިނުން | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.turn_on` | Turn on phone notifications | ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވާ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.turned_on` | Phone notifications are on | ފޯނަށް ނޮޓިފިކޭޝަން ހުޅުވިއްޖެ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.weekly` | Weekly summary | ހަފުތާގެ ޚުލާސާ | needs_review | Gravity Budget reminders (phone notifications); please check. |
+| `budget.reminders.weekly_hint` | Every Sunday morning | ކޮންމެ އާދިއްތަ ދުވަހެއްގެ ހެނދުނު | needs_review | Gravity Budget reminders (phone notifications); please check. |
 | `budget.salary_loans.active` | Cut from salary | މުސާރައިން ކަނޑާ | needs_review | Gravity Budget loan repayment from salary; please check. |
 | `budget.salary_loans.active_hint` | Turn off to pause this loan for now. | މި ލޯނު މިހާރަށް ހުއްޓާލަން ނިއްވާލައްވާ. | needs_review | Gravity Budget loan repayment from salary; please check. |
 | `budget.salary_loans.add` | Add loan | ލޯނެއް އިތުރުކުރޭ | needs_review | Gravity Budget loan repayment from salary; please check. |

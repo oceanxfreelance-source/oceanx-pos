@@ -18,6 +18,7 @@ import { Button } from '../../components/ui/Button';
 import { Input, Select, Switch } from '../../components/ui/Form';
 import { ConfirmDialog, Dialog } from '../../components/ui/Dialog';
 import { LoanReminderCard } from './BudgetLoans';
+import { android } from '../../lib/desktop';
 
 // ---------------------------------------------------------------- types
 type Kind = 'income' | 'expense';
@@ -1885,6 +1886,136 @@ function SalaryLoanDialog({ loan, onClose }: { loan: SalaryLoan | null; onClose:
   );
 }
 
+interface NotifyInfo {
+  prefs: { bills: boolean; salary: boolean; limits: boolean; weekly: boolean; plan: boolean; email: boolean; salaryDay: number | null };
+  vapidPublicKey: string;
+  phones: number;
+}
+const b64ToBytes = (b64: string) => {
+  const s = atob((b64 + '='.repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(s, (ch) => ch.charCodeAt(0));
+};
+const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent);
+const standalone = () => window.matchMedia?.('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+
+/**
+ * Reminders: which ones the person wants (bills, salary day, limits, weekly, plan, email backup), their salary day,
+ * and turning on phone notifications for this phone (the Android app's own check, or Web Push in a browser /
+ * home-screen app).
+ */
+function RemindersCard() {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const toastError = useToastError();
+  const q = useQuery({ queryKey: [...KEY, 'notify'], queryFn: () => api.get<NotifyInfo>('/budget/notify') });
+  const [problem, setProblem] = useState<'blocked' | 'ios' | 'unsupported' | 'update' | null>(null);
+  const [thisPhone, setThisPhone] = useState(() => !!android?.alertsOn?.() || (typeof Notification !== 'undefined' && Notification.permission === 'granted' && !android));
+  const save = useMutation({
+    mutationFn: (prefs: NotifyInfo['prefs']) => api.put<{ prefs: NotifyInfo['prefs'] }>('/budget/notify', prefs),
+    onSuccess: (r) => {
+      qc.setQueryData([...KEY, 'notify'], (old: NotifyInfo | undefined) => (old ? { ...old, prefs: r.prefs } : old));
+      toast.success(t('budget.reminders.saved'));
+    },
+    onError: toastError,
+  });
+  const turnOn = useMutation({
+    mutationFn: async () => {
+      setProblem(null);
+      // Inside the Android app: its own background check, with a read-only key.
+      if (android?.enableAlerts) {
+        const { key } = await api.post<{ key: string }>('/budget/notify/device');
+        android.enableAlerts(key);
+        // An older app ignores it: it needs the new version (a bar at the top offers it).
+        if (!android.alertsOn?.()) {
+          setProblem('update');
+          return false;
+        }
+        return true;
+      }
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || typeof Notification === 'undefined') {
+        setProblem(isIos() && !standalone() ? 'ios' : 'unsupported');
+        return false;
+      }
+      if (isIos() && !standalone()) {
+        setProblem('ios');
+        return false;
+      }
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        setProblem('blocked');
+        return false;
+      }
+      const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register('/budget-sw.js'));
+      await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(q.data!.vapidPublicKey) }));
+      await api.post('/budget/notify/push', sub.toJSON());
+      return true;
+    },
+    onSuccess: (ok) => {
+      if (!ok) return;
+      setThisPhone(true);
+      toast.success(t('budget.reminders.turned_on'));
+      void qc.invalidateQueries({ queryKey: [...KEY, 'notify'] });
+    },
+    onError: toastError,
+  });
+  const test = useMutation({ mutationFn: () => api.post('/budget/notify/test'), onSuccess: () => toast.success(t('budget.reminders.test_sent')), onError: toastError });
+  if (!q.data) return null;
+  const p = q.data.prefs;
+  const set = (patch: Partial<NotifyInfo['prefs']>) => save.mutate({ ...p, ...patch });
+  const kinds = ['bills', 'salary', 'limits', 'weekly', 'plan'] as const;
+  return (
+    <Card padded={false}>
+      <div className="space-y-3 p-4">
+        <div>
+          <h2 className="font-semibold">🔔 {t('budget.reminders.title')}</h2>
+          <p className="text-sm text-slate-500">{t('budget.reminders.hint')}</p>
+        </div>
+        {thisPhone ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+              <CheckCircle2 className="size-4" /> {t('budget.reminders.on_this_phone')}
+            </span>
+            <Button size="sm" variant="subtle" onClick={() => test.mutate()} loading={test.isPending}>
+              {t('budget.reminders.test')}
+            </Button>
+          </div>
+        ) : (
+          <Button className="w-full sm:w-auto" onClick={() => turnOn.mutate()} loading={turnOn.isPending}>
+            {t('budget.reminders.turn_on')}
+          </Button>
+        )}
+        {q.data.phones > 0 && <p className="text-xs text-slate-500">{t('budget.reminders.phones', { count: q.data.phones })}</p>}
+        {problem && (
+          <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+            {problem === 'update' ? t('app_update.title') : t(`budget.reminders.${problem === 'ios' ? 'ios_hint' : problem === 'blocked' ? 'blocked' : 'not_supported'}`)}
+          </p>
+        )}
+      </div>
+      <div className="divide-y divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
+        {kinds.map((k) => (
+          <div key={k} className="space-y-3 px-4 py-3">
+            <Switch checked={p[k]} disabled={save.isPending} onChange={(v) => set({ [k]: v })} label={t(`budget.reminders.${k}`)} description={t(`budget.reminders.${k}_hint`)} />
+            {k === 'salary' && p.salary && (
+              <Select label={t('budget.reminders.salary_day')} value={p.salaryDay ?? ''} onChange={(e) => set({ salaryDay: e.target.value ? Number(e.target.value) : null })}>
+                <option value="">{t('budget.reminders.salary_day_none')}</option>
+                {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </div>
+        ))}
+        <div className="px-4 py-3">
+          <Switch checked={p.email} disabled={save.isPending} onChange={(v) => set({ email: v })} label={t('budget.reminders.email')} description={t('budget.reminders.email_hint')} />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 /** "Dollars too": keep dollars as their own money (own budgets, savings and totals), never mixed with the main money. */
 function DollarsCard() {
   const { t } = useTranslation();
@@ -1949,6 +2080,7 @@ function PlanBody({ wallet }: { wallet: BudgetWallet }) {
       </div>
       {manage && <DollarsCard />}
       {manage && wallet === 'main' && <SalaryLoansCard />}
+      {manage && wallet === 'main' && <RemindersCard />}
       {usdOn && (
         <div className="flex justify-center">
           <WalletSwitch value={wallet} onChange={setWallet} />

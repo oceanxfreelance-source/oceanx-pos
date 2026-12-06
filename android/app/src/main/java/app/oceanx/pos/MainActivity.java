@@ -129,7 +129,13 @@ public class MainActivity extends Activity {
         web.setDownloadListener((url, userAgent, contentDisposition, mimeType, length) -> download(url, userAgent, contentDisposition, mimeType));
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl(START);
+        else web.loadUrl(pathFrom(getIntent()) != null ? HOME + pathFrom(getIntent()) : START);
+    }
+
+    /** A Gravity Budget reminder that was tapped: the page it is about (a path on this app's own address only). */
+    private static String pathFrom(Intent intent) {
+        String path = intent == null ? null : intent.getStringExtra("openPath");
+        return path != null && path.startsWith("/") && !path.startsWith("//") ? path : null;
     }
 
     /** Tapping a payment notification (OceanX Admin): show the payments screen, fresh. */
@@ -137,6 +143,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         if (intent != null && intent.getBooleanExtra("openPayments", false)) web.loadUrl(START);
+        else if (pathFrom(intent) != null) web.loadUrl(HOME + pathFrom(intent));
     }
 
     @Override
@@ -246,7 +253,7 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** OceanX Admin: turn payment notifications on with the read-only key from the server. */
+        /** OceanX Admin (payments) and Gravity Budget (reminders): notifications on with the read-only key from the server. */
         @JavascriptInterface
         public void enableAlerts(String key) {
             if (!Alerts.SUPPORTED) return;

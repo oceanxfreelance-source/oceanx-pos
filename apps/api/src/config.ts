@@ -54,6 +54,11 @@ const envSchema = z.object({
   VIBER_SENDER: z.string().optional(),
   /** Vercel Cron sends it as "Authorization: Bearer <secret>" to /api/cron/*; when set, other callers are refused. */
   CRON_SECRET: z.string().optional(),
+  /** Web Push keys for phone notifications (Gravity Budget). Optional: made once and kept in the database when not set. */
+  VAPID_PUBLIC_KEY: z.string().optional(),
+  VAPID_PRIVATE_KEY: z.string().optional(),
+  /** Contact for push services (a mailto: or https: address); the Budget address is used when not set. */
+  VAPID_SUBJECT: z.string().optional(),
   /** Also check ended free trials (notice + deletion) at most this often while the app is in use. 0 = only by cron. */
   TRIAL_SWEEP_MINUTES: z.coerce.number().int().min(0).default(15),
 });

@@ -14,7 +14,7 @@ export const desktop = (window as unknown as { oceanxDesktop?: OceanxDesktop }).
 interface OceanxAndroid {
   print: (jobName: string) => void;
   saveFile: (base64: string, filename: string, mime: string) => void;
-  /** OceanX Admin app only: background checks for payments waiting, with a notification (key from /alerts/keys). */
+  /** OceanX Admin (payments) and Gravity Budget 1.0.1+ (reminders): background checks with a notification, using a read-only key. */
   enableAlerts?: (key: string) => void;
   disableAlerts?: () => void;
   alertsOn?: () => boolean;

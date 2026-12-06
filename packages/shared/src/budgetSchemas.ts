@@ -171,3 +171,27 @@ export const budgetSalaryLoanSchema = z.object({
   monthly: moneyTextSchema,
   isActive: z.boolean().default(true),
 });
+
+/**
+ * Reminders the person wants on their phone (and by email when no phone is set up): bills due, salary day,
+ * spending limits, a weekly summary and the plan ending. salaryDay: the day of the month salary usually comes.
+ */
+export const BUDGET_NOTIFY_KINDS = ['bills', 'salary', 'limits', 'weekly', 'plan'] as const;
+export type BudgetNotifyKind = (typeof BUDGET_NOTIFY_KINDS)[number];
+export const budgetNotifySchema = z.object({
+  bills: z.boolean(),
+  salary: z.boolean(),
+  limits: z.boolean(),
+  weekly: z.boolean(),
+  plan: z.boolean(),
+  email: z.boolean(),
+  salaryDay: z.coerce.number().int().min(1).max(31).nullable(),
+});
+export type BudgetNotify = z.infer<typeof budgetNotifySchema>;
+export const defaultBudgetNotify = (): BudgetNotify => ({ bills: true, salary: true, limits: true, weekly: true, plan: true, email: true, salaryDay: null });
+
+/** A browser's push subscription (from PushManager.subscribe). */
+export const pushSubscriptionSchema = z.object({
+  endpoint: z.string().url().max(1000),
+  keys: z.object({ p256dh: z.string().min(10).max(200), auth: z.string().min(8).max(100) }),
+});

@@ -16,6 +16,8 @@ import {
   budgetWalletQuerySchema,
   budgetWalletsSchema,
   budgetSalaryLoanSchema,
+  budgetNotifySchema,
+  pushSubscriptionSchema,
   budgetSalaryLoansSwitchSchema,
   daysInMonth,
   monthSchema,
@@ -24,7 +26,8 @@ import {
   type BudgetWallet,
 } from '@oceanx/shared';
 import type { Executor } from '../../db/client';
-import { budgetBills, budgetCategories, budgetEntries, budgetGoalMoves, budgetGoals, budgetSalaryLoans, businesses } from '../../db/schema';
+import { budgetBills, budgetCategories, budgetEntries, budgetGoalMoves, budgetGoals, budgetSalaryLoans, businesses, deviceAlertKeys, pushSubscriptions } from '../../db/schema';
+import { budgetNotifyPrefs, createDeviceKey, notifyBudgetLimitsNow, sendTestNotification, vapidKeys } from '../../services/budgetNotify';
 import { bizCtx, requirePermission } from '../../guards/business';
 import { audit } from '../../lib/audit';
 import { AppError, notFound } from '../../lib/errors';
@@ -542,6 +545,8 @@ export async function budgetRoutes(app: FastifyInstance) {
       return { ...e!, loanCuts };
     });
     if (res.loanCuts.length) await audit(db, { ...actor(ctx), action: 'budget.salary_loans_cut', entityType: 'budget_entry', entityId: res.id, metadata: { loans: res.loanCuts.length, total: res.loanCuts.reduce((a, c) => a + c.amount, 0) }, req });
+    // A spending limit passed (or nearly): told at once.
+    if (body.kind === 'expense' && body.wallet === 'main') await notifyBudgetLimitsNow(app.deps, ctx.businessId).catch((err) => req.log.warn({ err }, 'limit notification failed'));
     reply.status(201);
     return res;
   });
@@ -571,6 +576,56 @@ export async function budgetRoutes(app: FastifyInstance) {
       .set({ deletedAt: now })
       .where(and(eq(budgetEntries.businessId, ctx.businessId), eq(budgetEntries.fromEntryId, e.id), isNull(budgetEntries.deletedAt)));
     return { ok: true };
+  });
+
+  // ---------------------------------------------------------------- reminders (phone notifications)
+  /** The person's reminder settings, the key browsers need to subscribe, and how many phones get them. */
+  app.get('/budget/notify', { preHandler: requirePermission('budget.view') }, async (req) => {
+    const ctx = bizCtx(req);
+    const [b] = await db.select({ notify: businesses.budgetNotify }).from(businesses).where(eq(businesses.id, ctx.businessId));
+    const [subs, devices] = await Promise.all([
+      db.select({ n: count() }).from(pushSubscriptions).where(eq(pushSubscriptions.userId, ctx.user.id)),
+      db.select({ n: count() }).from(deviceAlertKeys).where(and(eq(deviceAlertKeys.userId, ctx.user.id), isNull(deviceAlertKeys.revokedAt))),
+    ]);
+    return { prefs: budgetNotifyPrefs(b?.notify), vapidPublicKey: (await vapidKeys(db, app.deps.config)).publicKey, phones: n(subs[0]?.n) + n(devices[0]?.n) };
+  });
+
+  app.put('/budget/notify', { preHandler: requirePermission('budget.manage') }, async (req) => {
+    const ctx = bizCtx(req);
+    const prefs = parse(budgetNotifySchema, req.body);
+    await db.update(businesses).set({ budgetNotify: prefs, updatedAt: new Date() }).where(eq(businesses.id, ctx.businessId));
+    return { prefs };
+  });
+
+  /** This browser or home-screen app may show notifications. */
+  app.post('/budget/notify/push', { preHandler: requirePermission('budget.view') }, async (req, reply) => {
+    const ctx = bizCtx(req);
+    const sub = parse(pushSubscriptionSchema, req.body);
+    await db
+      .insert(pushSubscriptions)
+      .values({ businessId: ctx.businessId, userId: ctx.user.id, endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth, userAgent: String(req.headers['user-agent'] ?? '').slice(0, 300) })
+      .onConflictDoUpdate({ target: pushSubscriptions.endpoint, set: { businessId: ctx.businessId, userId: ctx.user.id, p256dh: sub.keys.p256dh, auth: sub.keys.auth } });
+    reply.status(201);
+    return { ok: true };
+  });
+
+  app.delete('/budget/notify/push', { preHandler: requirePermission('budget.view') }, async (req) => {
+    const ctx = bizCtx(req);
+    const { endpoint } = parse(z.object({ endpoint: z.string().url().max(1000) }), req.body);
+    await db.delete(pushSubscriptions).where(and(eq(pushSubscriptions.userId, ctx.user.id), eq(pushSubscriptions.endpoint, endpoint)));
+    return { ok: true };
+  });
+
+  /** The Android app: a read-only key it uses to ask for new reminders while closed. */
+  app.post('/budget/notify/device', { preHandler: requirePermission('budget.view') }, async (req, reply) => {
+    const ctx = bizCtx(req);
+    reply.status(201);
+    return { key: await createDeviceKey(db, ctx.businessId, ctx.user.id) };
+  });
+
+  app.post('/budget/notify/test', { preHandler: requirePermission('budget.view') }, async (req) => {
+    const ctx = bizCtx(req);
+    return { ok: await sendTestNotification(app.deps, ctx.businessId) };
   });
 
   // ---------------------------------------------------------------- loan repayment from salary
