@@ -3,7 +3,7 @@
 Generated from `packages/shared/locales/review/dv.json` — edit that file, then run
 `npx tsx packages/shared/scripts/review-md.ts`.
 
-Status: **needs_review**: 1605 · **confirmed**: 380
+Status: **needs_review**: 1606 · **confirmed**: 380
 
 All other Dhivehi strings (`packages/shared/locales/dv.json`, 764 keys) are complete drafts using common Maldivian
 business usage (English loanwords in Thaana for system terms such as ޕާސްވޯޑް, ސެޓިންގްސް, އިންވޮއިސް). A native
@@ -257,6 +257,7 @@ review of the whole file is still recommended before launch.
 | `budget.savings.usd_title` | Dollar savings | ޑޮލަރު ސޭވިންގްސް | needs_review | Gravity Budget: dollars and savings (new). |
 | `budget.slip.add` | Add a photo or PDF | ފޮޓޯއެއް ނުވަތަ PDF އެއް އިތުރުކުރޭ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
 | `budget.slip.clear` | Clear | ފޮހެލާ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.failed` | Saved. The slip did not upload, so please add it again. | ރައްކާކުރެވިއްޖެ. ސްލިޕް އަޕްލޯޑް ނުވި، އަލުން އިތުރުކުރައްވާ. | needs_review | Gravity Budget: shown when a record saved but its slip failed to upload; please check. |
 | `budget.slip.has` | Slip kept | ސްލިޕް ރައްކާކޮށްފައި | needs_review | Gravity Budget optional slip/receipt on records; please check. |
 | `budget.slip.label` | Slip or receipt | ސްލިޕް ނުވަތަ ރަސީދު | needs_review | Gravity Budget optional slip/receipt on records; please check. |
 | `budget.slip.offline` | Saved on your phone. Add the slip again when you are online. | ފޯނުގައި ރައްކާކުރެވިއްޖެ. އިންޓަނެޓް ލިބުމުން ސްލިޕް އަލުން އިތުރުކުރައްވާ. | needs_review | Gravity Budget optional slip/receipt on records; please check. |

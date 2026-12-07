@@ -3414,7 +3414,8 @@
       "remove": "Remove",
       "clear": "Clear",
       "has": "Slip kept",
-      "offline": "Saved on your phone. Add the slip again when you are online."
+      "offline": "Saved on your phone. Add the slip again when you are online.",
+      "failed": "Saved. The slip did not upload, so please add it again."
     }
   },
   "app_update": {

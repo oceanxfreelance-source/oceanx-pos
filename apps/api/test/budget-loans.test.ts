@@ -126,4 +126,42 @@ describe('Gravity Budget loans', () => {
     const rows = (await env.db.execute(sql`SELECT count(*)::int AS n FROM budget_loan_entries`)).rows as { n: number }[];
     expect(rows[0]?.n).toBe(0);
   });
+
+  it('a loan or payment can keep an optional slip: added, viewed, removed; private; gone with the record', async () => {
+    const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
+    const { c, id } = await budgetUser('Mariyam Slip');
+    const other = await budgetUser('Other Slip');
+    const sa = await superAdmin();
+    await sa.post(`/api/superadmin/businesses/${id}/features`, { feature: 'loans', on: true });
+    await sa.post(`/api/superadmin/businesses/${other.id}/features`, { feature: 'loans', on: true });
+    const up = (cl: Client, entry: string, buf: Buffer, type: string) => cl.request('POST', `/api/budget/loans/entries/${entry}/attachment`, buf, { 'content-type': type });
+
+    // Without a slip, as before.
+    const loan = (await c.post('/api/budget/loans', { side: 'gave', name: 'Ali', amount: '500', occurredOn: TODAY })).json();
+    let entries = (await c.get(`/api/budget/loans/people/${loan.personId}`)).json().entries as { id: string; hasAttachment: boolean }[];
+    expect(entries[0]!.hasAttachment).toBe(false);
+    expect((await up(c, loan.id, PNG, 'image/png')).statusCode).toBe(200);
+    const pay = (await c.post(`/api/budget/loans/people/${loan.personId}/payments`, { side: 'gave', amount: '200', occurredOn: TODAY })).json();
+    expect((await up(c, pay.id, PDF, 'application/pdf')).statusCode).toBe(200);
+    entries = (await c.get(`/api/budget/loans/people/${loan.personId}`)).json().entries;
+    expect(entries.every((e) => e.hasAttachment)).toBe(true);
+    const got = await c.get(`/api/budget/loans/entries/${loan.id}/attachment`);
+    expect(got.headers['content-type']).toBe('image/png');
+    expect(got.rawPayload.equals(PNG)).toBe(true);
+    // Not a photo or PDF: refused.
+    expect((await up(c, loan.id, Buffer.from('not an image'), 'image/png')).statusCode).toBe(422);
+    // Private to the account.
+    expect((await other.c.get(`/api/budget/loans/entries/${loan.id}/attachment`)).statusCode).toBe(404);
+    expect((await up(other.c, loan.id, PNG, 'image/png')).statusCode).toBe(404);
+    expect((await other.c.delete(`/api/budget/loans/entries/${loan.id}/attachment`)).statusCode).toBe(404);
+    // Removed.
+    expect((await c.delete(`/api/budget/loans/entries/${pay.id}/attachment`)).statusCode).toBe(200);
+    expect((await c.get(`/api/budget/loans/entries/${pay.id}/attachment`)).statusCode).toBe(404);
+    // Removing the person takes the slip file too.
+    const [row] = (await env.db.execute(sql`SELECT attachment_path FROM budget_loan_entries WHERE id = ${loan.id}`)).rows as { attachment_path: string }[];
+    expect(row!.attachment_path).toBeTruthy();
+    expect((await c.delete(`/api/budget/loans/people/${loan.personId}`)).statusCode).toBe(200);
+    await expect(env.app.deps.storage.read(row!.attachment_path)).rejects.toThrow();
+  });
 });

@@ -2199,6 +2199,8 @@ export const budgetLoanEntries = pgTable(
     /** Gave / took: the day it should be returned (optional). */
     dueOn: text('due_on'),
     note: text('note').notNull().default(''),
+    /** Optional slip or receipt (photo or PDF) for this loan or payment. */
+    attachmentPath: text('attachment_path'),
     createdBy: uuid('created_by'),
     createdAt: createdAt(),
   },

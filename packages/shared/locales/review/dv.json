@@ -13893,5 +13893,12 @@
     "suggested": "ފޯނުގައި ރައްކާކުރެވިއްޖެ. އިންޓަނެޓް ލިބުމުން ސްލިޕް އަލުން އިތުރުކުރައްވާ.",
     "status": "needs_review",
     "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.failed",
+    "english": "Saved. The slip did not upload, so please add it again.",
+    "suggested": "ރައްކާކުރެވިއްޖެ. ސްލިޕް އަޕްލޯޑް ނުވި، އަލުން އިތުރުކުރައްވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget: shown when a record saved but its slip failed to upload; please check."
   }
 ]

@@ -1,0 +1,1 @@
+ALTER TABLE "budget_loan_entries" ADD COLUMN "attachment_path" text;

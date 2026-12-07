@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import clsx from 'clsx';
-import { ArrowLeft, BellRing, Check, HandCoins, Pencil, Plus, Send, Trash2 } from 'lucide-react';
+import { ArrowLeft, BellRing, Check, HandCoins, Paperclip, Pencil, Plus, Send, Trash2, X } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useBiz, useBizSession } from '../../auth/business';
 import { useMoney } from '../../lib/money';
@@ -14,6 +14,7 @@ import { Card, EmptyState, SkeletonRows } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Form';
 import { ConfirmDialog, Dialog } from '../../components/ui/Dialog';
+import { SlipPicker, uploadSlip } from './BudgetSlip';
 
 type Side = 'gave' | 'took';
 interface Person {
@@ -45,6 +46,7 @@ interface Entry {
   occurredOn: string;
   dueOn: string | null;
   note: string;
+  hasAttachment?: boolean;
 }
 interface ReminderPerson {
   id: string;
@@ -56,6 +58,18 @@ interface ReminderPerson {
 
 const KEY = ['biz', 'budget', 'loans'] as const;
 const refresh = (qc: ReturnType<typeof useQueryClient>) => qc.invalidateQueries({ queryKey: KEY });
+const slipUrl = (entryId: string) => `/budget/loans/entries/${entryId}/attachment`;
+
+/** After a loan or payment is saved: its optional slip. A failed upload never loses the saved record. */
+async function attachSlip(entryId: string, slip: File | null) {
+  if (!slip) return true;
+  try {
+    await uploadSlip(slipUrl(entryId), slip);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /** Is the Loans feature on for this account (early access from Super Admin, or for everyone)? */
 export function useLoansOn() {
@@ -108,18 +122,22 @@ function NewLoanDialog({ side: initialSide, person, today, onClose }: { side: Si
   const [date, setDate] = useState(today);
   const [due, setDue] = useState('');
   const [note, setNote] = useState('');
+  const [slip, setSlip] = useState<File | null>(null);
   const save = useMutation({
-    mutationFn: () =>
-      api.post<{ id: string; personId: string }>('/budget/loans', {
+    mutationFn: async () => {
+      const r = await api.post<{ id: string; personId: string }>('/budget/loans', {
         side,
         ...(person ? { personId: person.id } : { name, phone }),
         amount: amount.trim(),
         occurredOn: date,
         dueOn: due || null,
         note,
-      }),
+      });
+      return { ...r, slipOk: await attachSlip(r.id, slip) };
+    },
     onSuccess: (r) => {
-      toast.success(t('loans.saved'));
+      if (r.slipOk) toast.success(t('loans.saved'));
+      else toast.warning(t('budget.slip.failed'));
       void refresh(qc);
       onClose();
       if (!person) navigate(`/loans/${r.personId}`);
@@ -172,6 +190,7 @@ function NewLoanDialog({ side: initialSide, person, today, onClose }: { side: Si
           <Input label={t('loans.return_by')} type="date" value={due} onChange={(e) => setDue(e.target.value)} hint={t('loans.optional')} />
         </div>
         <Input label={t('flow.note')} value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} dir="auto" />
+        <SlipPicker file={slip} onFile={setSlip} />
         <p className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
           <BellRing className="mt-0.5 size-4 shrink-0" /> {t('loans.reminder_hint')}
         </p>
@@ -189,10 +208,15 @@ function PaymentDialog({ person, side, today, onClose }: { person: Person; side:
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(today);
   const [note, setNote] = useState('');
+  const [slip, setSlip] = useState<File | null>(null);
   const save = useMutation({
-    mutationFn: (all: boolean) => api.post(`/budget/loans/people/${person.id}/payments`, { side, all, ...(all ? {} : { amount: amount.trim() }), occurredOn: date, note }),
-    onSuccess: () => {
-      toast.success(t('common.saved'));
+    mutationFn: async (all: boolean) => {
+      const r = await api.post<{ id: string }>(`/budget/loans/people/${person.id}/payments`, { side, all, ...(all ? {} : { amount: amount.trim() }), occurredOn: date, note });
+      return attachSlip(r.id, slip);
+    },
+    onSuccess: (slipOk) => {
+      if (slipOk) toast.success(t('common.saved'));
+      else toast.warning(t('budget.slip.failed'));
       void refresh(qc);
       onClose();
     },
@@ -221,8 +245,42 @@ function PaymentDialog({ person, side, today, onClose }: { person: Person; side:
           <Input label={t('flow.date')} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           <Input label={t('flow.note')} value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} dir="auto" />
         </div>
+        <SlipPicker file={slip} onFile={setSlip} />
       </div>
     </Dialog>
+  );
+}
+
+/** In the history: view a kept slip, or add one later (and take a wrong one off). */
+function EntrySlip({ e, manage }: { e: Entry; manage: boolean }) {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const change = useMutation({
+    mutationFn: async (file: File | null) => {
+      if (file) await uploadSlip(slipUrl(e.id), file);
+      else await api.delete(slipUrl(e.id));
+    },
+    onSuccess: () => void refresh(qc),
+  });
+  if (e.hasAttachment)
+    return (
+      <span className="flex items-center">
+        <a href={`/api${slipUrl(e.id)}`} target="_blank" rel="noreferrer" className="rounded-lg p-1.5 text-brand-700 hover:bg-slate-100 dark:text-brand-300 dark:hover:bg-slate-800" aria-label={t('budget.slip.view')} title={t('budget.slip.view')}>
+          <Paperclip className="size-4" />
+        </a>
+        {manage && (
+          <button type="button" onClick={() => change.mutate(null)} disabled={change.isPending} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-slate-800" aria-label={t('budget.slip.remove')} title={t('budget.slip.remove')}>
+            <X className="size-3.5" />
+          </button>
+        )}
+      </span>
+    );
+  if (!manage) return null;
+  return (
+    <label className={clsx('cursor-pointer rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-brand-700 dark:text-slate-600 dark:hover:bg-slate-800', change.isPending && 'animate-pulse')} title={t('budget.slip.add')}>
+      <Paperclip className="size-4" />
+      <input type="file" accept="image/*,application/pdf" className="sr-only" aria-label={t('budget.slip.add')} onChange={(ev) => { const f = ev.target.files?.[0]; if (f) change.mutate(f); ev.target.value = ''; }} />
+    </label>
   );
 }
 
@@ -444,6 +502,7 @@ export function LoanPersonPage() {
                   {e.kind === 'received' || e.kind === 'repaid' ? '−' : '+'}
                   {money(e.amount)}
                 </span>
+                <EntrySlip e={e} manage={manage} />
                 {manage && (
                   <button type="button" onClick={() => setRemoving(e)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-slate-800" aria-label={t('common.delete')}>
                     <Trash2 className="size-4" />

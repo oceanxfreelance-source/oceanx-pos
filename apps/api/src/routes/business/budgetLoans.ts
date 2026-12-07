@@ -1,10 +1,11 @@
 import type { FastifyInstance, preHandlerHookHandler } from 'fastify';
-import { and, asc, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, isNotNull, sql } from 'drizzle-orm';
 import { budgetLoanPaymentSchema, budgetLoanPersonSchema, budgetLoanSchema, daysInMonth, PAYDAY_OF_MONTH, type BudgetLoanSide } from '@oceanx/shared';
 import type { Executor } from '../../db/client';
 import { budgetLoanEntries, budgetLoanPeople } from '../../db/schema';
 import { bizCtx, requirePermission } from '../../guards/business';
 import { audit } from '../../lib/audit';
+import { contentTypeFor } from '../../lib/storage';
 import { AppError, notFound } from '../../lib/errors';
 import { idParam } from '../../lib/params';
 import { actor, businessToday } from '../../lib/tenant';
@@ -85,7 +86,7 @@ async function ownPerson(db: Executor, businessId: string, id: string) {
  * salary day every month until it is all paid. Kept apart from spending and income.
  */
 export async function budgetLoanRoutes(app: FastifyInstance) {
-  const { db } = app.deps;
+  const { db, storage } = app.deps;
   const view = { preHandler: [requirePermission('budget.view'), requireLoans] };
   const manage = { preHandler: [requirePermission('budget.manage'), requireLoans] };
 
@@ -124,11 +125,11 @@ export async function budgetLoanRoutes(app: FastifyInstance) {
     await ownPerson(db, ctx.businessId, id);
     const [summary] = (await people(db, ctx.businessId)).filter((p) => p.id === id);
     const entries = await db
-      .select({ id: budgetLoanEntries.id, kind: budgetLoanEntries.kind, amount: budgetLoanEntries.amount, occurredOn: budgetLoanEntries.occurredOn, dueOn: budgetLoanEntries.dueOn, note: budgetLoanEntries.note })
+      .select({ id: budgetLoanEntries.id, kind: budgetLoanEntries.kind, amount: budgetLoanEntries.amount, occurredOn: budgetLoanEntries.occurredOn, dueOn: budgetLoanEntries.dueOn, note: budgetLoanEntries.note, attachmentPath: budgetLoanEntries.attachmentPath })
       .from(budgetLoanEntries)
       .where(and(eq(budgetLoanEntries.personId, id), eq(budgetLoanEntries.businessId, ctx.businessId)))
       .orderBy(desc(budgetLoanEntries.occurredOn), desc(budgetLoanEntries.createdAt));
-    return { person: summary, entries };
+    return { person: summary, entries: entries.map(({ attachmentPath, ...e }) => ({ ...e, hasAttachment: !!attachmentPath })) };
   });
 
   /** A new loan, given or taken, to someone in the list or a new person (as many and as large as needed). */
@@ -183,6 +184,40 @@ export async function budgetLoanRoutes(app: FastifyInstance) {
     return created;
   });
 
+  // A slip or receipt (photo or PDF) on a loan or payment: optional, for people who like to keep them.
+  const ownEntry = (ctx: ReturnType<typeof bizCtx>, id: string) => and(eq(budgetLoanEntries.id, id), eq(budgetLoanEntries.businessId, ctx.businessId));
+  app.post('/budget/loans/entries/:id/attachment', { ...manage, bodyLimit: 5_242_880 }, async (req) => {
+    const ctx = bizCtx(req);
+    const id = idParam(req);
+    const [e] = await db.select({ attachmentPath: budgetLoanEntries.attachmentPath }).from(budgetLoanEntries).where(ownEntry(ctx, id));
+    if (!e) throw notFound();
+    if (!Buffer.isBuffer(req.body) || !req.body.length) throw new AppError('validation_failed', 'File required', { fields: { file: { code: 'invalid_image' } } });
+    const saved = await storage.saveBusinessDocument(ctx.businessId, `loan-${id}`, req.body);
+    await db.update(budgetLoanEntries).set({ attachmentPath: saved.rel }).where(ownEntry(ctx, id));
+    if (e.attachmentPath) await storage.remove(e.attachmentPath).catch(() => undefined);
+    return { ok: true };
+  });
+
+  app.get('/budget/loans/entries/:id/attachment', view, async (req, reply) => {
+    const ctx = bizCtx(req);
+    const [e] = await db.select({ attachmentPath: budgetLoanEntries.attachmentPath }).from(budgetLoanEntries).where(ownEntry(ctx, idParam(req)));
+    if (!e?.attachmentPath) throw notFound();
+    reply.header('content-type', contentTypeFor(e.attachmentPath)).header('content-disposition', 'inline').header('x-content-type-options', 'nosniff').header('cache-control', 'private, no-store');
+    return reply.send(await storage.read(e.attachmentPath));
+  });
+
+  app.delete('/budget/loans/entries/:id/attachment', manage, async (req) => {
+    const ctx = bizCtx(req);
+    const id = idParam(req);
+    const [e] = await db.select({ attachmentPath: budgetLoanEntries.attachmentPath }).from(budgetLoanEntries).where(ownEntry(ctx, id));
+    if (!e) throw notFound();
+    if (e.attachmentPath) {
+      await db.update(budgetLoanEntries).set({ attachmentPath: null }).where(ownEntry(ctx, id));
+      await storage.remove(e.attachmentPath).catch(() => undefined);
+    }
+    return { ok: true };
+  });
+
   /** Correct a name or phone number. */
   app.patch('/budget/loans/people/:id', manage, async (req) => {
     const ctx = bizCtx(req);
@@ -199,8 +234,9 @@ export async function budgetLoanRoutes(app: FastifyInstance) {
     const [e] = await db
       .delete(budgetLoanEntries)
       .where(and(eq(budgetLoanEntries.id, idParam(req)), eq(budgetLoanEntries.businessId, ctx.businessId)))
-      .returning({ id: budgetLoanEntries.id, kind: budgetLoanEntries.kind, amount: budgetLoanEntries.amount });
+      .returning({ id: budgetLoanEntries.id, kind: budgetLoanEntries.kind, amount: budgetLoanEntries.amount, attachmentPath: budgetLoanEntries.attachmentPath });
     if (!e) throw notFound();
+    if (e.attachmentPath) await storage.remove(e.attachmentPath).catch(() => undefined);
     await audit(db, { ...actor(ctx), action: 'budget.loan_entry_removed', entityType: 'budget_loan', entityId: e.id, metadata: { kind: e.kind, amount: e.amount }, req });
     return { ok: true };
   });
@@ -210,7 +246,12 @@ export async function budgetLoanRoutes(app: FastifyInstance) {
     const ctx = bizCtx(req);
     const id = idParam(req);
     await ownPerson(db, ctx.businessId, id);
+    const slips = await db
+      .select({ path: budgetLoanEntries.attachmentPath })
+      .from(budgetLoanEntries)
+      .where(and(eq(budgetLoanEntries.personId, id), eq(budgetLoanEntries.businessId, ctx.businessId), isNotNull(budgetLoanEntries.attachmentPath)));
     await db.delete(budgetLoanPeople).where(eq(budgetLoanPeople.id, id));
+    for (const s of slips) if (s.path) await storage.remove(s.path).catch(() => undefined);
     await audit(db, { ...actor(ctx), action: 'budget.loan_person_removed', entityType: 'budget_loan_person', entityId: id, req });
     return { ok: true };
   });
