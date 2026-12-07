@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import clsx from 'clsx';
-import { AlertTriangle, CalendarClock, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CloudOff, Download, Info, Minus, Pencil, Banknote, Plus, Search, ShieldCheck, Target, Trash2, Wallet, X } from 'lucide-react';
+import { AlertTriangle, CalendarClock, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CloudOff, Download, Info, Minus, Paperclip, Pencil, Banknote, Plus, Search, ShieldCheck, Target, Trash2, Wallet, X } from 'lucide-react';
 import { addMonths, decimalToMinor } from '@oceanx/shared';
 import { api, ApiError } from '../../lib/api';
 import { addPendingEntry, useOnline, usePendingEntries, type PendingEntry } from '../../lib/budgetOffline';
@@ -18,6 +18,7 @@ import { Button } from '../../components/ui/Button';
 import { Input, Select, Switch } from '../../components/ui/Form';
 import { ConfirmDialog, Dialog } from '../../components/ui/Dialog';
 import { LoanReminderCard } from './BudgetLoans';
+import { preparePhoto } from '../../lib/image';
 import { android } from '../../lib/desktop';
 
 // ---------------------------------------------------------------- types
@@ -96,6 +97,8 @@ interface Entry {
   note: string;
   paidWith: PaidWith;
   billId: string | null;
+  /** A slip or receipt photo (or PDF) is kept with it. */
+  hasAttachment?: boolean;
   /** Written offline, waiting on the phone to be sent. */
   pending?: boolean;
 }
@@ -345,7 +348,10 @@ function EntryDialog({ kind: initialKind, wallet: initialWallet = 'main', entry,
   const [categoryId, setCategoryId] = useState<string>(entry?.categoryId ?? '');
   const [note, setNote] = useState(entry?.note ?? '');
   const [paidWith, setPaidWith] = useState<PaidWith>(entry?.paidWith ?? 'cash');
-  const [more, setMore] = useState(!!entry && (!!entry.note || entry.occurredOn !== today || entry.paidWith !== 'cash'));
+  const [more, setMore] = useState(!!entry && (!!entry.note || entry.occurredOn !== today || entry.paidWith !== 'cash' || !!entry.hasAttachment));
+  // Optional slip or receipt: a new file to keep, or the kept one to remove.
+  const [slip, setSlip] = useState<File | null>(null);
+  const [removeSlip, setRemoveSlip] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [cutChoice, setCutChoice] = useState<boolean | null>(null);
   const { session } = useBiz();
@@ -359,17 +365,29 @@ function EntryDialog({ kind: initialKind, wallet: initialWallet = 'main', entry,
     networkMode: 'always',
     mutationFn: async () => {
       const body = { kind, wallet, amount: amount.trim(), occurredOn: date, categoryId: categoryId || null, note, paidWith, ...(showCut ? { cutLoans: cutLoans } : {}) };
-      if (entry) return api.put(`/budget/entries/${entry.id}`, body);
+      const attach = async (id: string) => {
+        if (slip) await api.postFile(`/budget/entries/${id}/attachment`, slip.type.startsWith('image/') ? await preparePhoto(slip, 1600, 0.82) : slip);
+        else if (removeSlip) await api.delete(`/budget/entries/${id}/attachment`);
+      };
+      if (entry) {
+        const r = await api.put(`/budget/entries/${entry.id}`, body);
+        await attach(entry.id);
+        return r;
+      }
       const keepOnPhone = () => {
         const text = body.amount.replace(/,/g, '');
         if (!/^\d{1,12}(\.\d{1,2})?$/.test(text) || decimalToMinor(text) <= 0) throw new ApiError(422, 'validation_failed', 'Invalid amount', { amount: { code: 'invalid' } });
         const cat = options.find((c) => c.id === categoryId);
         addPendingEntry({ ...body, amount: text, category: cat ? { name: cat.name, key: cat.key, emoji: cat.emoji } : null }, qc);
+        // A slip cannot wait on the phone: the record is kept, the person adds the slip again when online.
+        if (slip) toast.info(t('budget.slip.offline'));
         return 'offline' as const;
       };
       if (!navigator.onLine) return keepOnPhone();
       try {
-        return await api.post<{ loanCuts?: { amount: number }[] }>('/budget/entries', body);
+        const created = await api.post<{ id: string; loanCuts?: { amount: number }[] }>('/budget/entries', body);
+        await attach(created.id);
+        return created;
       } catch (err) {
         if (err instanceof ApiError && err.code === 'network_error') return keepOnPhone();
         throw err;
@@ -506,11 +524,50 @@ function EntryDialog({ kind: initialKind, wallet: initialWallet = 'main', entry,
               <Input label={t('flow.date')} type="date" value={date} onChange={(e) => setDate(e.target.value)} error={fieldErr('occurredOn')} />
               <Input label={t('flow.note')} value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder={t('budget.note_hint')} />
             </div>
+            <SlipPicker entry={entry} file={slip} removed={removeSlip} onFile={(f) => { setSlip(f); setRemoveSlip(false); }} onRemove={() => { setSlip(null); setRemoveSlip(true); }} />
           </div>
         )}
       </form>
       <ConfirmDialog open={confirmDelete} onClose={() => setConfirmDelete(false)} onConfirm={() => remove.mutate()} loading={remove.isPending} danger title={t('flow.delete_title')} message={t('flow.delete_body')} confirmLabel={t('common.delete')} />
     </Dialog>
+  );
+}
+
+/** Optional slip or receipt on a record: take a photo or choose a file (photo or PDF), see the kept one, or remove it. */
+function SlipPicker({ entry, file, removed, onFile, onRemove }: { entry?: Entry; file: File | null; removed: boolean; onFile: (f: File | null) => void; onRemove: () => void }) {
+  const { t } = useTranslation();
+  const kept = !!entry?.hasAttachment && !removed && !file;
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+        {t('budget.slip.label')} <span className="font-normal text-slate-500">({t('budget.slip.optional')})</span>
+      </p>
+      {kept ? (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <a href={`/api/budget/entries/${entry!.id}/attachment`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 font-medium text-brand-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-brand-300 dark:ring-slate-700">
+            <Paperclip className="size-4" /> {t('budget.slip.view')}
+          </a>
+          <label className="cursor-pointer rounded-xl px-3 py-2 font-medium text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900">
+            {t('budget.slip.replace')}
+            <input type="file" accept="image/*,application/pdf" className="sr-only" onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
+          </label>
+          <button type="button" onClick={onRemove} className="rounded-xl px-3 py-2 font-medium text-rose-600 hover:bg-white dark:hover:bg-slate-900">
+            {t('budget.slip.remove')}
+          </button>
+        </div>
+      ) : (
+        <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-slate-300 px-3 py-3 text-sm hover:border-brand-400 dark:border-slate-700">
+          <Paperclip className="size-5 shrink-0 text-brand-700 dark:text-brand-300" />
+          <span className="min-w-0 flex-1 truncate">{file ? file.name : t('budget.slip.add')}</span>
+          {file && (
+            <button type="button" className="text-xs font-medium text-slate-500" onClick={(e) => { e.preventDefault(); onFile(null); }}>
+              {t('budget.slip.clear')}
+            </button>
+          )}
+          <input id="budget-slip" type="file" accept="image/*,application/pdf" className="sr-only" onChange={(e) => onFile(e.target.files?.[0] ?? null)} />
+        </label>
+      )}
+    </div>
   );
 }
 
@@ -540,6 +597,7 @@ function EntryRow({ e, onOpen }: { e: Entry; onOpen: () => void }) {
               <>
                 {cat && e.note ? `${cat} · ` : ''}
                 {f.date(e.occurredOn)}
+                {e.hasAttachment && <Paperclip className="ms-1 inline size-3 align-[-1px]" aria-label={t('budget.slip.has')} />}
               </>
             )}
           </span>

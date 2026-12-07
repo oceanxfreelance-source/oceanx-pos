@@ -3404,6 +3404,17 @@
       "plan_hint": "3 days before your plan ends",
       "email": "Email when no phone is set up",
       "email_hint": "Bills, salary day, weekly summary and plan, by email instead"
+    },
+    "slip": {
+      "label": "Slip or receipt",
+      "optional": "optional",
+      "add": "Add a photo or PDF",
+      "view": "View slip",
+      "replace": "Replace",
+      "remove": "Remove",
+      "clear": "Clear",
+      "has": "Slip kept",
+      "offline": "Saved on your phone. Add the slip again when you are online."
     }
   },
   "app_update": {

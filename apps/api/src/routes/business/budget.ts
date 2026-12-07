@@ -34,6 +34,7 @@ import { AppError, notFound } from '../../lib/errors';
 import { idParam } from '../../lib/params';
 import { actor, businessToday, own } from '../../lib/tenant';
 import { parse } from '../../lib/validation';
+import { contentTypeFor } from '../../lib/storage';
 
 type Ctx = ReturnType<typeof bizCtx>;
 
@@ -317,7 +318,7 @@ export async function budgetGoalList(db: Executor, businessId: string, today: st
 }
 
 export async function budgetRoutes(app: FastifyInstance) {
-  const { db } = app.deps;
+  const { db, storage } = app.deps;
   const today = (ctx: Ctx) => businessToday(ctx.access.business.timezone);
 
   const loadCategory = async (ctx: Ctx, id: string, kind: BudgetKind, wallet: BudgetWallet = 'main') => {
@@ -754,6 +755,39 @@ export async function budgetRoutes(app: FastifyInstance) {
     return { ok: true };
   });
 
+  // A slip or receipt photo (or PDF) on a record: optional, for people who like to keep them.
+  app.post('/budget/entries/:id/attachment', { preHandler: requirePermission('budget.manage'), bodyLimit: 5_242_880 }, async (req) => {
+    const ctx = bizCtx(req);
+    const id = idParam(req);
+    const [e] = await db.select({ attachmentPath: budgetEntries.attachmentPath }).from(budgetEntries).where(own(budgetEntries, ctx, id));
+    if (!e) throw notFound();
+    if (!Buffer.isBuffer(req.body) || !req.body.length) throw new AppError('validation_failed', 'File required', { fields: { file: { code: 'invalid_image' } } });
+    const saved = await storage.saveBusinessDocument(ctx.businessId, `budget-${id}`, req.body);
+    await db.update(budgetEntries).set({ attachmentPath: saved.rel, updatedAt: new Date() }).where(own(budgetEntries, ctx, id));
+    if (e.attachmentPath) await storage.remove(e.attachmentPath).catch(() => undefined);
+    return { ok: true };
+  });
+
+  app.get('/budget/entries/:id/attachment', { preHandler: requirePermission('budget.view') }, async (req, reply) => {
+    const ctx = bizCtx(req);
+    const [e] = await db.select({ attachmentPath: budgetEntries.attachmentPath }).from(budgetEntries).where(own(budgetEntries, ctx, idParam(req)));
+    if (!e?.attachmentPath) throw notFound();
+    reply.header('content-type', contentTypeFor(e.attachmentPath)).header('content-disposition', 'inline').header('x-content-type-options', 'nosniff').header('cache-control', 'private, no-store');
+    return reply.send(await storage.read(e.attachmentPath));
+  });
+
+  app.delete('/budget/entries/:id/attachment', { preHandler: requirePermission('budget.manage') }, async (req) => {
+    const ctx = bizCtx(req);
+    const id = idParam(req);
+    const [e] = await db.select({ attachmentPath: budgetEntries.attachmentPath }).from(budgetEntries).where(own(budgetEntries, ctx, id));
+    if (!e) throw notFound();
+    if (e.attachmentPath) {
+      await db.update(budgetEntries).set({ attachmentPath: null, updatedAt: new Date() }).where(own(budgetEntries, ctx, id));
+      await storage.remove(e.attachmentPath).catch(() => undefined);
+    }
+    return { ok: true };
+  });
+
   // ---------------------------------------------------------------- bills
   const checkBillCategory = async (ctx: Ctx, categoryId: string | null) => {
     if (categoryId) await loadCategory(ctx, categoryId, 'expense');
@@ -984,6 +1018,7 @@ function entryOut(r: { e: typeof budgetEntries.$inferSelect; categoryName: strin
     note: r.e.note,
     paidWith: r.e.paidWith,
     billId: r.e.billId,
+    hasAttachment: !!r.e.attachmentPath,
     createdAt: r.e.createdAt,
   };
 }

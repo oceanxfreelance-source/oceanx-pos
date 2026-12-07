@@ -13830,5 +13830,68 @@
     "suggested": "ބިލްތަކާއި، މުސާރަ ދުވަހާއި، ހަފުތާގެ ޚުލާސާއާއި ޕްލޭން، އީމެއިލުން",
     "status": "needs_review",
     "notes": "Gravity Budget reminders (phone notifications); please check."
+  },
+  {
+    "key": "budget.slip.label",
+    "english": "Slip or receipt",
+    "suggested": "ސްލިޕް ނުވަތަ ރަސީދު",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.optional",
+    "english": "optional",
+    "suggested": "ބޭނުންނަމަ",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.add",
+    "english": "Add a photo or PDF",
+    "suggested": "ފޮޓޯއެއް ނުވަތަ PDF އެއް އިތުރުކުރޭ",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.view",
+    "english": "View slip",
+    "suggested": "ސްލިޕް ބަލާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.replace",
+    "english": "Replace",
+    "suggested": "ބަދަލުކުރޭ",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.remove",
+    "english": "Remove",
+    "suggested": "ފޮހެލާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.clear",
+    "english": "Clear",
+    "suggested": "ފޮހެލާ",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.has",
+    "english": "Slip kept",
+    "suggested": "ސްލިޕް ރައްކާކޮށްފައި",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
+  },
+  {
+    "key": "budget.slip.offline",
+    "english": "Saved on your phone. Add the slip again when you are online.",
+    "suggested": "ފޯނުގައި ރައްކާކުރެވިއްޖެ. އިންޓަނެޓް ލިބުމުން ސްލިޕް އަލުން އިތުރުކުރައްވާ.",
+    "status": "needs_review",
+    "notes": "Gravity Budget optional slip/receipt on records; please check."
   }
 ]

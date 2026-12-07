@@ -1999,6 +1999,8 @@ export const budgetEntries = pgTable(
     billId: uuid('bill_id'),
     /** Which money: 'main' (the account's currency) or 'usd' (dollars kept apart, never exchanged). */
     wallet: text('wallet').notNull().default('main'),
+    /** An optional photo or PDF of the slip or receipt (server-generated path). */
+    attachmentPath: text('attachment_path'),
     /** A loan repayment cut from the salary: the loan, and the salary record that caused it. */
     salaryLoanId: uuid('salary_loan_id'),
     fromEntryId: uuid('from_entry_id'),

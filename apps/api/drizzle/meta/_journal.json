@@ -309,6 +309,13 @@
       "when": 1796536559854,
       "tag": "0043_budget_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796618114910,
+      "tag": "0044_budget_entry_attachment",
+      "breakpoints": true
     }
   ]
 }

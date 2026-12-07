@@ -3,7 +3,7 @@
 Generated from `packages/shared/locales/review/dv.json` — edit that file, then run
 `npx tsx packages/shared/scripts/review-md.ts`.
 
-Status: **needs_review**: 1596 · **confirmed**: 380
+Status: **needs_review**: 1605 · **confirmed**: 380
 
 All other Dhivehi strings (`packages/shared/locales/dv.json`, 764 keys) are complete drafts using common Maldivian
 business usage (English loanwords in Thaana for system terms such as ޕާސްވޯޑް, ސެޓިންގްސް, އިންވޮއިސް). A native
@@ -255,6 +255,15 @@ review of the whole file is still recommended before launch.
 | `budget.savings.title` | My savings | އަހަރެންގެ ސޭވިންގްސް | needs_review | Gravity Budget: dollars and savings (new). |
 | `budget.savings.total` | Saved in all | ޖުމްލަ ސޭވްކުރެވުނީ | needs_review | Gravity Budget: dollars and savings (new). |
 | `budget.savings.usd_title` | Dollar savings | ޑޮލަރު ސޭވިންގްސް | needs_review | Gravity Budget: dollars and savings (new). |
+| `budget.slip.add` | Add a photo or PDF | ފޮޓޯއެއް ނުވަތަ PDF އެއް އިތުރުކުރޭ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.clear` | Clear | ފޮހެލާ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.has` | Slip kept | ސްލިޕް ރައްކާކޮށްފައި | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.label` | Slip or receipt | ސްލިޕް ނުވަތަ ރަސީދު | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.offline` | Saved on your phone. Add the slip again when you are online. | ފޯނުގައި ރައްކާކުރެވިއްޖެ. އިންޓަނެޓް ލިބުމުން ސްލިޕް އަލުން އިތުރުކުރައްވާ. | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.optional` | optional | ބޭނުންނަމަ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.remove` | Remove | ފޮހެލާ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.replace` | Replace | ބަދަލުކުރޭ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
+| `budget.slip.view` | View slip | ސްލިޕް ބަލާ | needs_review | Gravity Budget optional slip/receipt on records; please check. |
 | `budget.wallet.dollars_off` | Dollars turned off | ޑޮލަރު ބަންދުކުރެވިއްޖެ | needs_review | Gravity Budget: dollars and savings (new). |
 | `budget.wallet.dollars_on` | Dollars turned on | ޑޮލަރު ހުޅުވިއްޖެ | needs_review | Gravity Budget: dollars and savings (new). |
 | `budget.wallet.dollars_too` | Dollars too | ޑޮލަރުވެސް | needs_review | Gravity Budget: dollars and savings (new). |
