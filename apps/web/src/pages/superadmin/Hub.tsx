@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import clsx from 'clsx';
+import { HousekeepingConsoleLinks } from './Housekeeping';
 import {
   Banknote,
+  BedDouble,
   Briefcase,
   Building2,
   CheckCircle2,
@@ -366,6 +368,7 @@ export function HubOverviewPage() {
       {!ventureId && <VentureGrid />}
       {venture?.kind === 'pos' && <PosConsoleLinks pending={o?.posPaymentsPending ?? 0} />}
       {(venture?.kind === 'gravity' || venture?.kind === 'flow' || venture?.kind === 'budget' || venture?.kind === 'fuel') && <ProductConsoleLinks product={venture.kind} pending={venture.paymentsPending ?? 0} />}
+      {venture?.kind === 'housekeeping' && <HousekeepingConsoleLinks />}
       {!o ? (
         <SkeletonRows rows={4} />
       ) : (
@@ -504,7 +507,7 @@ function VentureGrid() {
                   ) : v.kind === 'fuel' ? (
                     <FuelMark className="size-10 shrink-0" />
                   ) : (
-                    <span className={clsx('grid size-10 shrink-0 place-items-center rounded-xl text-white', tone.dot)}>{v.kind === 'pos' ? <Store className="size-5" /> : <FolderKanban className="size-5" />}</span>
+                    <span className={clsx('grid size-10 shrink-0 place-items-center rounded-xl text-white', tone.dot)}>{v.kind === 'pos' ? <Store className="size-5" /> : v.kind === 'housekeeping' ? <BedDouble className="size-5" /> : <FolderKanban className="size-5" />}</span>
                   )}
                   <div className="min-w-0">
                     <p className="truncate font-semibold" dir="auto">

@@ -19,6 +19,10 @@ const envSchema = z.object({
   BUDGET_APP_URL: z.string().url().optional(),
   /** Theyo Fihaara's own web address (optional, e.g. https://theyo.oceanx.app). Its e-mails link there; without it they use APP_URL. */
   FUEL_APP_URL: z.string().url().optional(),
+  /** OceanX Housekeeping (its own app and database). Super Admin manages it through its server-to-server API. */
+  HOUSEKEEPING_API_URL: z.string().url().optional(),
+  /** Shared secret for that API (the same value is OCEANX_PLATFORM_KEY in Housekeeping). Server only. */
+  HOUSEKEEPING_PLATFORM_KEY: z.string().min(32).optional(),
   /** Super Admin's own web address (optional). When set, the Super Admin API answers only there, and its e-mails link there. */
   SUPERADMIN_APP_URL: z.string().url().optional(),
   /** Other addresses that also serve Super Admin, comma-separated host names (e.g. an older address the Windows app uses). */

@@ -10,6 +10,7 @@ import { hubRoutes } from './hub';
 import { signupRoutes } from './signups';
 import { superAdminPhonePublicRoutes, superAdminPhoneRoutes } from './phone';
 import { reviewAdminRoutes } from './reviews';
+import { housekeepingAdminRoutes } from './housekeeping';
 
 /**
  * Super Admin API (/api/superadmin/*). A separate security domain:
@@ -37,5 +38,6 @@ export async function superAdminRoutes(app: FastifyInstance, opts: { authRateLim
     await secured.register(signupRoutes);
     await secured.register(superAdminPhoneRoutes);
     await secured.register(reviewAdminRoutes);
+    await secured.register(housekeepingAdminRoutes);
   });
 }

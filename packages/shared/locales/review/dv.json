@@ -13900,5 +13900,705 @@
     "suggested": "ރައްކާކުރެވިއްޖެ. ސްލިޕް އަޕްލޯޑް ނުވި، އަލުން އިތުރުކުރައްވާ.",
     "status": "needs_review",
     "notes": "Gravity Budget: shown when a record saved but its slip failed to upload; please check."
+  },
+  {
+    "key": "housekeeping.name",
+    "english": "OceanX Housekeeping",
+    "suggested": "އޯޝަންއެކްސް ހައުސްކީޕިންގ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.tagline",
+    "english": "Rooms, guests, cleaning and guest requests for guest houses and hotels.",
+    "suggested": "ގެސްޓްހައުސް އަދި ހޮޓާތަކުގެ ކޮޓަރިތައް، މެހެމާނުން، ސާފުކުރުން އަދި މެހެމާނުންގެ އެދުންތައް.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.console",
+    "english": "OceanX Housekeeping console",
+    "suggested": "އޯޝަންއެކްސް ހައުސްކީޕިންގ ކޮންސޯލް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.overview",
+    "english": "Overview",
+    "suggested": "ޚުލާޞާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.site",
+    "english": "Customers sign up at",
+    "suggested": "ކަސްޓަމަރުން ސައިންއަޕް ކުރަނީ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.active_accounts",
+    "english": "Housekeeping customers",
+    "suggested": "ހައުސްކީޕިންގ ކަސްޓަމަރުން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.accounts",
+    "english": "Housekeeping customers",
+    "suggested": "ހައުސްކީޕިންގ ކަސްޓަމަރުން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.accounts_subtitle",
+    "english": "Guest houses and hotels using OceanX Housekeeping, their trial and subscription.",
+    "suggested": "އޯޝަންއެކްސް ހައުސްކީޕިންގ ބޭނުންކުރާ ގެސްޓްހައުސްތަކާއި ހޮޓާތައް، އަދި އެމީހުންގެ ޓްރަޔަލް އަދި ސަބްސްކްރިޕްޝަން.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.search",
+    "english": "Search name, business or e-mail",
+    "suggested": "ނަން، ވިޔަފާރި ނުވަތަ އީމެއިލް ހޯދާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.no_accounts",
+    "english": "No customers found",
+    "suggested": "އެއްވެސް ކަސްޓަމަރެއް ނުފެނުނު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.customer",
+    "english": "Customer",
+    "suggested": "ކަސްޓަމަރު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.until",
+    "english": "Until",
+    "suggested": "ހިނދަކަށް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.until_date",
+    "english": "until {{date}}",
+    "suggested": "{{date}} އާ ހަމައަށް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.rooms",
+    "english": "Rooms",
+    "suggested": "ކޮޓަރިތައް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.payments_waiting",
+    "english": "Payments waiting",
+    "suggested": "ބަލަން ހުރި ފައިސާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.joined",
+    "english": "Joined",
+    "suggested": "ފެށި ތާރީޚު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_customers",
+    "english": "Customers",
+    "suggested": "ކަސްޓަމަރުން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_new_one",
+    "english": "{{count}} new in 30 days",
+    "suggested": "30 ދުވަހުގައި {{count}} އައު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_new_other",
+    "english": "{{count}} new in 30 days",
+    "suggested": "30 ދުވަހުގައި {{count}} އައު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_paying",
+    "english": "Paying",
+    "suggested": "ފައިސާ ދައްކާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_trialing_one",
+    "english": "{{count}} on free trial",
+    "suggested": "{{count}} ހިލޭ ޓްރަޔަލްގައި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_trialing_other",
+    "english": "{{count}} on free trial",
+    "suggested": "{{count}} ހިލޭ ޓްރަޔަލްގައި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_pending",
+    "english": "Payments to check",
+    "suggested": "ބަލަން ހުރި ފައިސާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_revenue_30d",
+    "english": "Received (30 days)",
+    "suggested": "ލިބުނު (30 ދުވަސް)",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_rooms_one",
+    "english": "{{count}} room",
+    "suggested": "{{count}} ކޮޓަރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.stat_rooms_other",
+    "english": "{{count}} rooms",
+    "suggested": "{{count}} ކޮޓަރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.subscription",
+    "english": "Subscription",
+    "suggested": "ސަބްސްކްރިޕްޝަން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.no_subscription",
+    "english": "No subscription yet.",
+    "suggested": "އަދި ސަބްސްކްރިޕްޝަނެއް ނެތް.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.billing",
+    "english": "Billing",
+    "suggested": "ފައިސާ ދައްކާ ގޮތް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.trial_ends",
+    "english": "Trial ends",
+    "suggested": "ޓްރަޔަލް ނިމޭ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.paid_until",
+    "english": "Paid until",
+    "suggested": "ފައިސާ ދައްކާފައިވަނީ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.suspended_reason",
+    "english": "Reason for suspension",
+    "suggested": "ހުއްޓުވި ސަބަބު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.activate",
+    "english": "Activate subscription",
+    "suggested": "ސަބްސްކްރިޕްޝަން ފައްޓާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.activate_hint",
+    "english": "Activate only after the money has reached the bank. Renewing early adds the new period after the current one.",
+    "suggested": "ފައިސާ ބޭންކަށް ލިބުމުން އެކަނި ފައްޓަވާ. ކުރިން އާކުރެވިއްޖެނަމަ އައު މުއްދަތު ފެށޭނީ މިހާރުގެ މުއްދަތު ނިމުމުން.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.extend",
+    "english": "Give extra days",
+    "suggested": "އިތުރު ދުވަސް ދޭ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.extend_hint",
+    "english": "Adds days to the free trial, or to the paid period.",
+    "suggested": "ހިލޭ ޓްރަޔަލަށް ނުވަތަ ފައިސާ ދައްކާފައިވާ މުއްދަތަށް ދުވަސް އިތުރުކުރޭ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.days",
+    "english": "Days",
+    "suggested": "ދުވަސް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.suspend",
+    "english": "Suspend",
+    "suggested": "ހުއްޓުވާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.suspend_hint",
+    "english": "The customer cannot use Housekeeping until it is reactivated. They see the reason.",
+    "suggested": "އަލުން ފައްޓަވާނދެން ކަސްޓަމަރަށް ހައުސްކީޕިންގ ބޭނުން ނުކުރެވޭނެ. ސަބަބު އެމީހުންނަށް ފެންނާނެ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.reactivate",
+    "english": "Reactivate",
+    "suggested": "އަލުން ފައްޓަވާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.reason",
+    "english": "Reason",
+    "suggested": "ސަބަބު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.note",
+    "english": "Note (optional)",
+    "suggested": "ނޯޓް (ބޭނުންނަމަ)",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.properties",
+    "english": "Properties",
+    "suggested": "ޕްރޮޕަޓީތައް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.no_properties",
+    "english": "No properties yet.",
+    "suggested": "އަދި ޕްރޮޕަޓީއެއް ނެތް.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.history",
+    "english": "Subscription history",
+    "suggested": "ސަބްސްކްރިޕްޝަންގެ ތާރީޚު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.payments",
+    "english": "Housekeeping payments",
+    "suggested": "ހައުސްކީޕިންގ ފައިސާ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.payments_subtitle",
+    "english": "Bank transfers customers have reported. Approve only after you see the money in the bank.",
+    "suggested": "ކަސްޓަމަރުން ރިޕޯޓުކުރި ބޭންކް ޓްރާންސްފަރތައް. ފައިސާ ބޭންކަށް ލިބިފައިވާކަން ފެނުމުން އެކަނި އެޕްރޫވް ކުރައްވާ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.no_payments",
+    "english": "No payments here",
+    "suggested": "މިތާ އެއްވެސް ފައިސާއެއް ނެތް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.reference",
+    "english": "Reference",
+    "suggested": "ރެފަރެންސް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.paid_on",
+    "english": "paid on",
+    "suggested": "ދެއްކި ތާރީޚު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.receipt",
+    "english": "Receipt",
+    "suggested": "ރަސީދު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.review_note",
+    "english": "Review note",
+    "suggested": "ބެލި ނޯޓް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.submitted",
+    "english": "Submitted",
+    "suggested": "ހުށަހެޅި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.reviewed",
+    "english": "reviewed",
+    "suggested": "ބެލި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.approve",
+    "english": "Approve",
+    "suggested": "އެޕްރޫވް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.approve_title",
+    "english": "Approve this payment?",
+    "suggested": "މި ފައިސާ އެޕްރޫވް ކުރަންތަ؟",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.approve_confirm",
+    "english": "Yes, the money is in the bank",
+    "suggested": "އާނ، ފައިސާ ބޭންކަށް ލިބިއްޖެ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.approve_warning",
+    "english": "Approve only if this transfer is in the bank account. Approving activates the customer's subscription.",
+    "suggested": "މި ޓްރާންސްފަރ ބޭންކް އެކައުންޓަށް ލިބިފައިވާނަމަ އެކަނި އެޕްރޫވް ކުރައްވާ. އެޕްރޫވް ކުރުމުން ކަސްޓަމަރުގެ ސަބްސްކްރިޕްޝަން ފެށޭނެ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.approved_toast",
+    "english": "Payment approved and subscription activated",
+    "suggested": "ފައިސާ އެޕްރޫވްކޮށް ސަބްސްކްރިޕްޝަން ފެށިއްޖެ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.reject",
+    "english": "Reject",
+    "suggested": "ރިޖެކްޓް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.reject_title",
+    "english": "Reject this payment",
+    "suggested": "މި ފައިސާ ރިޖެކްޓް ކުރޭ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.rejected_toast",
+    "english": "Payment rejected",
+    "suggested": "ފައިސާ ރިޖެކްޓް ކުރެވިއްޖެ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.plan_nav",
+    "english": "Plan and bank details",
+    "suggested": "ޕްލޭން އަދި ބޭންކް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.plan_title",
+    "english": "OceanX Housekeeping plan",
+    "suggested": "އޯޝަންއެކްސް ހައުސްކީޕިންގ ޕްލޭން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.plan_subtitle",
+    "english": "Prices, free trial and the bank account customers pay into.",
+    "suggested": "އަގުތައް، ހިލޭ ޓްރަޔަލް އަދި ކަސްޓަމަރުން ފައިސާ ޖަމާކުރާ ބޭންކް އެކައުންޓް.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.plan_hint",
+    "english": "Prices in {{currency}}. New prices apply to the next payment.",
+    "suggested": "އަގުތައް {{currency}} އިން. އައު އަގުތައް ހިނގާނީ ދެން ދައްކާ ފައިސާއަށް.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.monthly_price",
+    "english": "Monthly price",
+    "suggested": "މަހު އަގު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.annual_price",
+    "english": "Yearly price",
+    "suggested": "އަހަރީ އަގު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.trial_days",
+    "english": "Free trial (days)",
+    "suggested": "ހިލޭ ޓްރަޔަލް (ދުވަސް)",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.trial_hint",
+    "english": "Applies to new sign-ups.",
+    "suggested": "އައުކޮށް ސައިންއަޕް ކުރާ މީހުންނަށް.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.bank_title",
+    "english": "Bank account for payments",
+    "suggested": "ފައިސާ ޖަމާކުރާ ބޭންކް އެކައުންޓް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.bank_hint",
+    "english": "Customers see this when they pay by bank transfer.",
+    "suggested": "ބޭންކް ޓްރާންސްފަރ ކުރާއިރު ކަސްޓަމަރުންނަށް މި ފެންނާނެ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.bank_name",
+    "english": "Bank",
+    "suggested": "ބޭންކް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.account_name",
+    "english": "Account name",
+    "suggested": "އެކައުންޓްގެ ނަން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.account_number",
+    "english": "Account number",
+    "suggested": "އެކައުންޓް ނަންބަރު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.payment_instructions",
+    "english": "Payment instructions",
+    "suggested": "ފައިސާ ދައްކާނެ ގޮތް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.support_email",
+    "english": "Support e-mail",
+    "suggested": "ސަޕޯޓް އީމެއިލް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.support_phone",
+    "english": "Support phone",
+    "suggested": "ސަޕޯޓް ފޯނު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.unreachable",
+    "english": "OceanX Housekeeping is not answering. Please try again in a moment.",
+    "suggested": "އޯޝަންއެކްސް ހައުސްކީޕިންގ އިން ޖަވާބެއް ނުދެއެވެ. ކުޑަ ވަގުތަކުން އަލުން މަސައްކަތްކޮށްލައްވާ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.not_linked",
+    "english": "Not linked to OceanX Housekeeping yet",
+    "suggested": "އަދި އޯޝަންއެކްސް ހައުސްކީޕިންގއާ ގުޅާފައެއް ނުވޭ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.not_linked_hint",
+    "english": "Set HOUSEKEEPING_API_URL and HOUSEKEEPING_PLATFORM_KEY on the server.",
+    "suggested": "ސާވަރުގައި HOUSEKEEPING_API_URL އަދި HOUSEKEEPING_PLATFORM_KEY ސެޓް ކުރައްވާ.",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.status.trialing",
+    "english": "Free trial",
+    "suggested": "ހިލޭ ޓްރަޔަލް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.status.pending_payment",
+    "english": "Waiting for payment",
+    "suggested": "ފައިސާއަށް އިންތިޒާރުގައި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.status.active",
+    "english": "Active",
+    "suggested": "އެކްޓިވް",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.status.expired",
+    "english": "Expired",
+    "suggested": "މުއްދަތު ހަމަވެއްޖެ",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.status.suspended",
+    "english": "Suspended",
+    "suggested": "ހުއްޓުވާފައި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.pay_status.submitted",
+    "english": "Waiting to check",
+    "suggested": "ބަލަން ހުރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.pay_status.verified",
+    "english": "Approved",
+    "suggested": "އެޕްރޫވްކުރެވިފައި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.pay_status.rejected",
+    "english": "Rejected",
+    "suggested": "ރިޖެކްޓްކުރެވިފައި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.cycle.monthly",
+    "english": "Monthly",
+    "suggested": "މަހުން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.cycle.annual",
+    "english": "Yearly",
+    "suggested": "އަހަރުން",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.trial_started",
+    "english": "Free trial started",
+    "suggested": "ހިލޭ ޓްރަޔަލް ފެށުނު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.payment_submitted",
+    "english": "Payment reported",
+    "suggested": "ފައިސާ ރިޕޯޓުކުރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.payment_verified",
+    "english": "Payment approved",
+    "suggested": "ފައިސާ އެޕްރޫވްކުރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.payment_rejected",
+    "english": "Payment rejected",
+    "suggested": "ފައިސާ ރިޖެކްޓްކުރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.activated",
+    "english": "Activated",
+    "suggested": "ފެށުނު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.extended",
+    "english": "Extended",
+    "suggested": "އިތުރުކުރި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.suspended",
+    "english": "Suspended",
+    "suggested": "ހުއްޓުވި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.reactivated",
+    "english": "Reactivated",
+    "suggested": "އަލުން ފެށުނު",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
+  },
+  {
+    "key": "housekeeping.action.expired",
+    "english": "Expired",
+    "suggested": "މުއްދަތު ހަމަވި",
+    "status": "needs_review",
+    "notes": "OceanX Housekeeping console in Super Admin; please check."
   }
 ]

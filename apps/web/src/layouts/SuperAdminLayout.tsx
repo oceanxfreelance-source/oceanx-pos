@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Banknote,
+  BedDouble,
   Briefcase,
   Building2,
   Coffee,
@@ -76,6 +77,12 @@ const FUEL_CONSOLE: NavItem[] = [
   { to: '/superadmin/fuel/payments', label: 'superadmin.nav.payments', icon: Banknote },
   { to: '/superadmin/fuel/plans', label: 'gravity.nav_plan', icon: Layers },
 ];
+const HOUSEKEEPING_CONSOLE: NavItem[] = [
+  { to: '/superadmin/housekeeping', label: 'housekeeping.overview', icon: Gauge, end: true },
+  { to: '/superadmin/housekeeping/accounts', label: 'housekeeping.accounts', icon: Building2 },
+  { to: '/superadmin/housekeeping/payments', label: 'superadmin.nav.payments', icon: Banknote },
+  { to: '/superadmin/housekeeping/plan', label: 'housekeeping.plan_nav', icon: Layers },
+];
 const COMPANY: NavGroup = {
   label: 'hub.nav.group_company',
   items: [
@@ -122,7 +129,7 @@ function useNav(): { groups: NavGroup[]; sub: string | null } {
   const ventures = useVentures();
   const m = /^\/superadmin\/p\/([^/]+)/.exec(pathname);
   // The POS and Gravity console pages belong to their built-in project.
-  const consoleKind = POS_CONSOLE.some((i) => pathname === i.to || pathname.startsWith(`${i.to}/`)) ? 'pos' : pathname.startsWith('/superadmin/gravity/') ? 'gravity' : pathname.startsWith('/superadmin/flow/') ? 'flow' : pathname.startsWith('/superadmin/budget/') ? 'budget' : pathname.startsWith('/superadmin/fuel/') ? 'fuel' : null;
+  const consoleKind = POS_CONSOLE.some((i) => pathname === i.to || pathname.startsWith(`${i.to}/`)) ? 'pos' : pathname.startsWith('/superadmin/gravity/') ? 'gravity' : pathname.startsWith('/superadmin/flow/') ? 'flow' : pathname.startsWith('/superadmin/budget/') ? 'budget' : pathname.startsWith('/superadmin/fuel/') ? 'fuel' : pathname === '/superadmin/housekeeping' || pathname.startsWith('/superadmin/housekeeping/') ? 'housekeeping' : null;
   const current = m ? ventures.find((v) => v.id === m[1]) : consoleKind ? ventures.find((v) => v.kind === consoleKind) : undefined;
   const currentId = m?.[1] ?? current?.id;
   if (currentId) {
@@ -142,6 +149,7 @@ function useNav(): { groups: NavGroup[]; sub: string | null } {
         ...(kind === 'flow' ? [{ label: 'flow.console', items: FLOW_CONSOLE }] : []),
         ...(kind === 'budget' ? [{ label: 'budget.console', items: BUDGET_CONSOLE }] : []),
         ...(kind === 'fuel' ? [{ label: 'fuel.console', items: FUEL_CONSOLE }] : []),
+        ...(kind === 'housekeeping' ? [{ label: 'housekeeping.console', items: HOUSEKEEPING_CONSOLE }] : []),
         ...workGroups(base),
         COMPANY,
       ]),
@@ -163,7 +171,7 @@ function useNav(): { groups: NavGroup[]; sub: string | null } {
         collapseAfter: 5,
         items: ventures
           .filter((v) => v.isActive)
-          .map((v) => ({ to: `/superadmin/p/${v.id}`, label: v.name, icon: v.kind === 'pos' ? Store : v.kind === 'gravity' ? FileText : v.kind === 'flow' ? TrendingUp : v.kind === 'budget' ? PiggyBank : v.kind === 'fuel' ? Fuel : FolderKanban })),
+          .map((v) => ({ to: `/superadmin/p/${v.id}`, label: v.name, icon: v.kind === 'pos' ? Store : v.kind === 'gravity' ? FileText : v.kind === 'flow' ? TrendingUp : v.kind === 'budget' ? PiggyBank : v.kind === 'fuel' ? Fuel : v.kind === 'housekeeping' ? BedDouble : FolderKanban })),
       },
       ...tr([...workGroups('/superadmin/hub'), COMPANY]),
     ],

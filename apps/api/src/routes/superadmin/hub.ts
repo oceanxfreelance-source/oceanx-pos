@@ -43,6 +43,7 @@ import { AppError, notFound } from '../../lib/errors';
 import { idParam } from '../../lib/params';
 import { parse } from '../../lib/validation';
 import { getPlatformSettings } from '../../services/platformSettings';
+import { hkCall, housekeepingLink } from '../../services/housekeeping';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -201,6 +202,14 @@ export async function hubRoutes(app: FastifyInstance) {
       .where(eq(billingPayments.status, 'pending'))
       .groupBy(businesses.product);
     const nOf = (list: { product: string; n: number }[], product: string) => list.find((x) => x.product === product)?.n ?? 0;
+    // OceanX Housekeeping keeps its own database: ask it (briefly; the Hub still opens if it does not answer).
+    const hk = rows.some((r) => r.v.kind === 'housekeeping') && housekeepingLink(app.deps.config).configured
+      ? await hkCall<{ active_subscriptions: number; trialing: number; pending_payments: number }>(app.deps.config, 'overview', { timeoutMs: 3000 }).catch(() => null)
+      : null;
+    if (hk) {
+      active.push({ product: 'housekeeping', n: (hk.active_subscriptions ?? 0) + (hk.trialing ?? 0) });
+      pending.push({ product: 'housekeeping', n: hk.pending_payments ?? 0 });
+    }
     return {
       items: rows.map((r) => ({
         ...r.v,

@@ -1,0 +1,1 @@
+INSERT INTO "hub_ventures" ("name", "kind", "description", "color", "sort_order") VALUES ('OceanX Housekeeping', 'housekeeping', 'Rooms, guests, cleaning and guest requests for guest houses and hotels.', 'green', 5) ON CONFLICT DO NOTHING;

@@ -90,6 +90,11 @@ const SaMail = lazy(() => import('./pages/superadmin/Mail'));
 const SaReviews = lazy(() => import('./pages/superadmin/Reviews'));
 const SaPayments = lazy(() => import('./pages/superadmin/Payments'));
 const SaPhone = lazy(() => import('./pages/superadmin/Phone'));
+const HkHome = lazy(() => import('./pages/superadmin/Housekeeping').then((m) => ({ default: m.HousekeepingHomePage })));
+const HkAccounts = lazy(() => import('./pages/superadmin/Housekeeping').then((m) => ({ default: m.HousekeepingAccountsPage })));
+const HkAccount = lazy(() => import('./pages/superadmin/Housekeeping').then((m) => ({ default: m.HousekeepingAccountPage })));
+const HkPayments = lazy(() => import('./pages/superadmin/Housekeeping').then((m) => ({ default: m.HousekeepingPaymentsPage })));
+const HkPlan = lazy(() => import('./pages/superadmin/Housekeeping').then((m) => ({ default: m.HousekeepingPlanPage })));
 const SaPaymentsWaiting = lazy(() => import('./pages/superadmin/Payments').then((m) => ({ default: m.PaymentsWaitingPage })));
 const SaAddons = lazy(() => import('./pages/superadmin/Catalog').then((m) => ({ default: m.AddonCatalogPage })));
 const SaSubscriptions = lazy(() => import('./pages/superadmin/Platform').then((m) => ({ default: m.SubscriptionsPage })));
@@ -206,6 +211,12 @@ const router = createBrowserRouter([
           { path: 'fuel/accounts/:id', element: withSuspense(<SaBusinessDetail />) },
           { path: 'fuel/plans', element: withSuspense(<SaGravityPlan key="fuel" product="fuel" />) },
           { path: 'fuel/payments', element: withSuspense(<SaPayments product="fuel" />) },
+          // OceanX Housekeeping console (its own app and database, managed through its platform API).
+          { path: 'housekeeping', element: withSuspense(<HkHome />) },
+          { path: 'housekeeping/accounts', element: withSuspense(<HkAccounts />) },
+          { path: 'housekeeping/accounts/:id', element: withSuspense(<HkAccount />) },
+          { path: 'housekeeping/payments', element: withSuspense(<HkPayments />) },
+          { path: 'housekeeping/plan', element: withSuspense(<HkPlan />) },
           { path: 'plans', element: withSuspense(<SaPlans />) },
           { path: 'addons', element: withSuspense(<SaAddons />) },
           { path: 'subscriptions', element: withSuspense(<SaSubscriptions />) },
